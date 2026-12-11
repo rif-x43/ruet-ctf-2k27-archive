@@ -31,7 +31,11 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* shell */
 .app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100%}
 aside{background:var(--side);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto}
-.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 16px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.brand-row{display:flex;align-items:center;gap:6px;padding:0 0 14px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 6px 4px 9px;font-weight:600;letter-spacing:-.01em;text-decoration:none;flex:1;white-space:nowrap}
+.side-btn{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid transparent;background:none;color:var(--mute);display:grid;place-items:center}
+.side-btn:hover{color:var(--ink);background:var(--card);border-color:var(--line)}
+.nav a>span:not(.ic){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand .mk{width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 12px var(--mono)}
 .brand small{display:block;color:var(--mute);font-weight:400;font-size:12px}
 .search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 10px;height:44px;margin-bottom:8px;color:var(--faint)}
@@ -173,7 +177,22 @@ a.dl:hover{border-color:var(--line2)}
 .row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
 .wu-empty{border:1px dashed var(--line2);border-radius:14px;padding:28px;text-align:center;color:var(--mute)}
 
+/* collapsible sidebar (desktop): a rail of icons that peeks open on hover */
+@media (min-width:861px){
+  .app{transition:grid-template-columns .2s ease}
+  aside{width:272px;overflow-x:hidden;z-index:25;transition:width .2s ease,box-shadow .2s}
+  body.collapsed .app{grid-template-columns:72px minmax(0,1fr)}
+  body.collapsed aside{width:72px;padding-inline:12px}
+  body.collapsed aside:not([data-nopeek]):is(:hover,:focus-within){width:272px;padding-inline:14px;box-shadow:var(--shadow);transition-delay:.12s}
+  body.collapsed aside:not(:is(:hover,:focus-within)) :is(.brand>span:not(.mk),.side-btn,.search input,.search kbd,.nav-h,.nav a>span:not(.ic),.nav .bar-t,.prog,.tb .t){display:none}
+  body.collapsed aside[data-nopeek] :is(.brand>span:not(.mk),.side-btn,.search input,.search kbd,.nav-h,.nav a>span:not(.ic),.nav .bar-t,.prog,.tb .t){display:none}
+  body.collapsed aside:not(:is(:hover,:focus-within)) .nav a,body.collapsed aside[data-nopeek] .nav a{grid-template-columns:28px;justify-content:center;padding:10px 0}
+  body.collapsed aside:not(:is(:hover,:focus-within)) :is(.search,.brand),body.collapsed aside[data-nopeek] :is(.search,.brand){justify-content:center;padding-inline:0}
+  body.collapsed aside:not(:is(:hover,:focus-within)) .tools,body.collapsed aside[data-nopeek] .tools{flex-direction:column}
+  body.collapsed aside:not(:is(:hover,:focus-within)) .tb.grow,body.collapsed aside[data-nopeek] .tb.grow{flex:none;width:40px;padding:0}
+}
 @media (max-width:860px){
+  .side-btn{display:none}
   .app{grid-template-columns:minmax(0,1fr)}
   aside{position:fixed;z-index:30;left:0;top:0;bottom:0;width:284px;transform:translateX(-100%);transition:transform .2s}
   body.nav-open aside{transform:none}
@@ -188,8 +207,9 @@ a.dl:hover{border-color:var(--line2)}
 <body>
 <div class="app">
   <aside id="side">
-    <a class="brand" href="#/"><span class="mk">RC</span><span>RUET CTF 2K27<small>Challenge archive</small></span></a>
-    <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search…" autocomplete="off" aria-label="Search challenges"><kbd>/</kbd></label>
+    <div class="brand-row"><a class="brand" href="#/" title="RUET CTF 2K27"><span class="mk">RC</span><span>RUET CTF 2K27<small>Challenge archive</small></span></a>
+    <button class="side-btn" id="side-toggle" aria-label="Collapse sidebar" title="Collapse sidebar ( [ )"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
+    <label class="search" title="Search ( / )"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search…" autocomplete="off" aria-label="Search challenges"><kbd>/</kbd></label>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot" id="foot"></div>
   </aside>
@@ -269,7 +289,22 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
 };
 let solved = store.get('ctf-solved', {});            // { id: timestamp }
-const prefs = Object.assign({show: 'all', sort: 'score'}, store.get('ctf-ui', {}));
+const prefs = Object.assign({show: 'all', sort: 'score', side: 'open'}, store.get('ctf-ui', {}));
+const applySide = () => {
+  const c = prefs.side === 'collapsed', b = document.getElementById('side-toggle');
+  document.body.classList.toggle('collapsed', c);
+  b.setAttribute('aria-label', c ? 'Pin sidebar open' : 'Collapse sidebar');
+  b.title = (c ? 'Pin sidebar open' : 'Collapse sidebar') + ' ( [ )';
+  b.setAttribute('aria-expanded', String(!c));
+};
+const toggleSide = () => {
+  prefs.side = prefs.side === 'collapsed' ? 'open' : 'collapsed'; store.set('ctf-ui', prefs);
+  const a = document.getElementById('side');
+  if (prefs.side === 'collapsed') { a.dataset.nopeek = ''; if (document.activeElement && a.contains(document.activeElement)) document.activeElement.blur(); }
+  applySide();
+};
+applySide();
+document.getElementById('side').addEventListener('mouseleave', e => delete e.currentTarget.dataset.nopeek);
 const S = { cat: 'All', q: '', tab: 'challenge', open: null };
 let flags = store.get('ctf-flags', {});              // { id: flag you submitted }
 const verdict = new Map();                            // id -> true/false once checked against the answer key
@@ -282,7 +317,7 @@ const bar = (pct, label) => `<div class="bar-t" role="progressbar" aria-valuenow
 function renderSide() {
   const link = c => {
     const list = c === 'All' ? CH : CH.filter(x => x.category === c), st = stats(list);
-    return `<a ${tint(c)} href="${c === 'All' ? '#/' : '#/cat/' + encodeURIComponent(c)}" ${S.cat === c ? 'aria-current="page"' : ''}>${chipIco(c)}<span>${c === 'All' ? 'All challenges' : esc(c)}</span><span class="n">${st.n}/${st.of}</span>${bar(st.pct, c + ' progress')}</a>`;
+    return `<a ${tint(c)} title="${c === 'All' ? 'All challenges' : esc(c)}: ${st.n}/${st.of} solved" href="${c === 'All' ? '#/' : '#/cat/' + encodeURIComponent(c)}" ${S.cat === c ? 'aria-current="page"' : ''}>${chipIco(c)}<span>${c === 'All' ? 'All challenges' : esc(c)}</span><span class="n">${st.n}/${st.of}</span>${bar(st.pct, c + ' progress')}</a>`;
   };
   $('#nav').innerHTML = `<div class="nav-h">Categories</div>` + ['All', ...cats].map(link).join('');
   const st = stats(CH), dark = document.documentElement.dataset.theme === 'dark';
@@ -291,7 +326,7 @@ function renderSide() {
       <div class="sub">${num(st.pts)} of ${num(totalPts)} pts · saved in this browser</div></div>
     <div class="tools">
       <button class="tb sq" id="theme" aria-label="Switch to ${dark ? 'light' : 'dark'} theme" title="Switch to ${dark ? 'light' : 'dark'} theme">${ico(dark ? 'sun' : 'moon')}</button>
-      ${repoUrl ? `<a class="tb grow" href="${esc(repoUrl)}" target="_blank" rel="noopener">${ico('github')}GitHub</a>` : ''}
+      ${repoUrl ? `<a class="tb grow" href="${esc(repoUrl)}" target="_blank" rel="noopener" title="Source on GitHub">${ico('github')}<span class="t">GitHub</span></a>` : ''}
       <button class="tb sq" id="reset" aria-label="Reset progress" title="Reset progress">${ico('reset')}</button>
     </div>`;
 }
@@ -444,6 +479,7 @@ document.addEventListener('click', e => {
     resetArmed = setTimeout(() => { resetArmed = null; renderSide(); }, 3000); return;
   }
   if (t.closest('#close') || t.id === 'scrim') { if (document.body.classList.contains('nav-open')) document.body.classList.remove('nav-open'); else back(); return; }
+  if (t.closest('#side-toggle')) { toggleSide(); return; }
   if (t.closest('#menu')) document.body.classList.add('nav-open');
 });
 document.addEventListener('change', e => { if (e.target.id === 'sort') { prefs.sort = e.target.value; store.set('ctf-ui', prefs); refresh(); } });
@@ -468,6 +504,7 @@ $('#q').addEventListener('input', e => { S.q = e.target.value; renderMain(); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && S.open) back();
   else if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); }
+  else if (e.key === '[' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && matchMedia('(min-width:861px)').matches) toggleSide();
 });
 window.addEventListener('storage', e => { if (e.key === 'ctf-solved' || e.key === 'ctf-flags') { solved = store.get('ctf-solved', {}); flags = store.get('ctf-flags', {}); refresh(); } });
 window.addEventListener('hashchange', route);
