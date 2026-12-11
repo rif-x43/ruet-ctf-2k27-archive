@@ -45,6 +45,11 @@ aside::-webkit-scrollbar-track{background:transparent}
 .brand small{display:block;color:var(--mute);font-weight:400;font-size:12px}
 .search{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px 0 10px;height:48px;margin-bottom:8px;color:var(--faint)}
 .search .si{flex:none;width:28px;height:28px;display:grid;place-items:center}
+.search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.q-clear{flex:none;width:26px;height:26px;border-radius:8px;border:0;background:none;color:var(--faint);display:grid;place-items:center;padding:0}
+.q-clear:hover{color:var(--ink);background:var(--card2)}
+.q-clear svg.i{width:15px;height:15px}
+.q-clear[hidden],.search.has-q kbd{display:none}
 .search input{flex:1;width:100%;background:none;border:0;outline:0;font-size:15px;height:100%;color:var(--ink);text-overflow:ellipsis}
 .search kbd{flex:none}
 .search input::placeholder{color:var(--faint)}
@@ -60,6 +65,9 @@ kbd{font:500 11px var(--mono);color:var(--mute);border:1px solid var(--line2);bo
 .nav .n{font:12px var(--mono);color:var(--faint)}
 .nav .bar-t{grid-column:2/4;height:3px}
 .side-foot{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.credit{font-size:12px;line-height:1.5;color:var(--faint);padding:2px 4px 0}
+.credit a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line2)}
+.credit a:hover{color:var(--ink)}
 .prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .prog .l{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 .prog .v{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:2px 0 8px}
@@ -190,8 +198,8 @@ a.dl:hover{border-color:var(--line2)}
   body.collapsed .app{grid-template-columns:72px minmax(0,1fr)}
   body.collapsed aside{width:72px;padding-inline:12px}
   body.collapsed aside:not([data-nopeek]):is(:hover,:focus-within){width:272px;padding-inline:14px;box-shadow:var(--shadow);transition-delay:.12s}
-  body.collapsed aside:not(:is(:hover,:focus-within)) :is(.brand>span:not(.mk),.side-btn,.search input,.search kbd,.nav-h,.nav a>span:not(.ic),.nav .bar-t,.prog,.tb .t){display:none}
-  body.collapsed aside[data-nopeek] :is(.brand>span:not(.mk),.side-btn,.search input,.search kbd,.nav-h,.nav a>span:not(.ic),.nav .bar-t,.prog,.tb .t){display:none}
+  body.collapsed aside:not(:is(:hover,:focus-within)) :is(.brand>span:not(.mk),.side-btn,.search input,.search kbd,.nav-h,.nav a>span:not(.ic),.nav .bar-t,.prog,.tb .t,.credit,.q-clear){display:none}
+  body.collapsed aside[data-nopeek] :is(.brand>span:not(.mk),.side-btn,.search input,.search kbd,.nav-h,.nav a>span:not(.ic),.nav .bar-t,.prog,.tb .t,.credit,.q-clear){display:none}
   body.collapsed aside:not(:is(:hover,:focus-within)) .nav a,body.collapsed aside[data-nopeek] .nav a{grid-template-columns:28px;justify-content:center;padding:10px 0}
   body.collapsed aside:not(:is(:hover,:focus-within)) :is(.search,.brand),body.collapsed aside[data-nopeek] :is(.search,.brand){justify-content:center;padding-inline:0}
   body.collapsed aside:not(:is(:hover,:focus-within)) .tools,body.collapsed aside[data-nopeek] .tools{flex-direction:column}
@@ -215,7 +223,7 @@ a.dl:hover{border-color:var(--line2)}
   <aside id="side">
     <div class="brand-row"><a class="brand" href="#/" title="RUET CTF 2K27"><span class="mk">RC</span><span>RUET CTF 2K27<small>Challenge archive</small></span></a>
     <button class="side-btn" id="side-toggle" aria-label="Collapse sidebar" title="Collapse sidebar ( [ )"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
-    <label class="search" title="Search ( / )"><span class="si"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input id="q" type="search" placeholder="Search…" autocomplete="off" aria-label="Search challenges"><kbd>/</kbd></label>
+    <label class="search" title="Search ( / )"><span class="si"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input id="q" type="search" placeholder="Search…" autocomplete="off" aria-label="Search challenges"><button type="button" class="q-clear" id="q-clear" aria-label="Clear search" title="Clear search" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><kbd>/</kbd></label>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot" id="foot"></div>
   </aside>
@@ -334,7 +342,8 @@ function renderSide() {
       <button class="tb sq" id="theme" aria-label="Switch to ${dark ? 'light' : 'dark'} theme" title="Switch to ${dark ? 'light' : 'dark'} theme">${ico(dark ? 'sun' : 'moon')}</button>
       ${repoUrl ? `<a class="tb grow" href="${esc(repoUrl)}" target="_blank" rel="noopener" title="Source on GitHub">${ico('github')}<span class="t">GitHub</span></a>` : ''}
       <button class="tb sq" id="reset" aria-label="Reset progress" title="Reset progress">${ico('reset')}</button>
-    </div>`;
+    </div>
+    <p class="credit">Challenges by the RUET CSE Fest 2K27 CTF authors. Organised by the Dept. of CSE, RUET with RUET Cyber Security Club.${repoUrl ? ` <a href="${esc(repoUrl)}#credits" target="_blank" rel="noopener">Credits</a>` : ''}</p>`;
 }
 
 /* ---------- challenge list ---------- */
@@ -430,7 +439,7 @@ function renderDrawer() {
       <button class="tb sq" id="close" aria-label="Close">${ico('x')}</button></div>
     <div class="db">
       <h2 id="d-title">${esc(c.title)}</h2>
-      <div class="facts"><span class="fact"><b>${c.score}</b> pts</span><span class="fact"><b>${num(c.solves)}</b> solve${c.solves === 1 ? '' : 's'} in event</span><span class="fact">${esc(c.type.replace(/([a-z])([A-Z])/g, '$1 $2'))}</span>${done ? `<span class="fact" style="color:var(--acc-ink)">Solved ${esc(fmtDay(solved[c.id]))}</span>` : ''}</div>
+      <div class="facts"><span class="fact"><b>${c.score}</b> pts</span><span class="fact"><b>${num(c.solves)}</b> solve${c.solves === 1 ? '' : 's'} in event</span>${c.author ? `<span class="fact">by <b>${esc(c.author)}</b></span>` : ''}<span class="fact">${esc(c.type.replace(/([a-z])([A-Z])/g, '$1 $2'))}</span>${done ? `<span class="fact" style="color:var(--acc-ink)">Solved ${esc(fmtDay(solved[c.id]))}</span>` : ''}</div>
       <div class="tabs" role="tablist">
         <button role="tab" data-tab="challenge" aria-selected="${S.tab === 'challenge'}">Challenge</button>
         <button role="tab" data-tab="writeup" aria-selected="${S.tab === 'writeup'}" ${c.writeup ? '' : 'disabled title="No writeup yet"'}>${ico('book', 15)}Writeup${c.writeup ? '' : ' <span class="n">soon</span>'}</button>
@@ -507,7 +516,10 @@ document.addEventListener('submit', async e => {
   refresh();
   say(c.flagHash ? 'Correct! Marked as solved.' : 'Saved and marked as solved. It will be checked once the answer key is added.', c.flagHash ? 'ok' : '');
 });
-$('#q').addEventListener('input', e => { S.q = e.target.value; renderMain(); });
+const syncQ = () => { const has = !!$('#q').value; $('#q-clear').hidden = !has; $('.search').classList.toggle('has-q', has); };
+$('#q').addEventListener('input', e => { S.q = e.target.value; syncQ(); renderMain(); });
+$('#q-clear').addEventListener('click', e => { e.preventDefault(); $('#q').value = ''; S.q = ''; syncQ(); renderMain(); $('#q').focus(); });
+$('#q').addEventListener('keydown', e => { if (e.key === 'Escape' && $('#q').value) { e.stopPropagation(); $('#q-clear').click(); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && S.open) back();
   else if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); }

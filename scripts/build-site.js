@@ -34,6 +34,8 @@ data.repo = REPO;
 // ---------- writeups and flags ----------
 let writeups = 0, flags = 0;
 for (const c of data.challenges) {
+  const au = (c.content || '').match(/\*{0,2}authors?\*{0,2}\s*:\s*\**\s*`?([^`\n*]+)`?/i);
+  if (au) c.author = au[1].trim();
   const dir = path.join(ROOT, ...c.dir.split('/'));
   let text = (read(path.join(dir, 'writeup.md')) || '').trim();
   if (!text) {
@@ -66,11 +68,11 @@ const I = [
 ];
 for (const cat of cats) {
   const rs = data.challenges.filter(c => c.category === cat).sort((a, b) => a.score - b.score || a.title.localeCompare(b.title));
-  I.push(`## ${cat}`, '', '| ID | Challenge | Points | Solves | File | Writeup |', '|---:|---|---:|---:|:-:|:-:|');
+  I.push(`## ${cat}`, '', '| ID | Challenge | Author | Points | Solves | File | Writeup |', '|---:|---|---|---:|---:|:-:|:-:|');
   for (const c of rs) {
     const f = !c.file ? '' : c.file.status === 'ok' ? '📎' : c.file.status === 'excluded' ? '🚫' : '⚠️';
     const w = c.writeup ? '📝' : c.flagHash ? '🚩' : '';
-    I.push(`| ${c.id} | [${cell(c.title)}](${link(c.dir)}/README.md)${c.type === 'DynamicContainer' ? ' 🐳' : ''} | ${c.score} | ${c.solves ?? '?'} | ${f} | ${w} |`);
+    I.push(`| ${c.id} | [${cell(c.title)}](${link(c.dir)}/README.md)${c.type === 'DynamicContainer' ? ' 🐳' : ''} | ${cell(c.author || '')} | ${c.score} | ${c.solves ?? '?'} | ${f} | ${w} |`);
   }
   I.push('');
 }
