@@ -5,6 +5,7 @@
   "scripts": {
     "organize": "node scripts/organize.js",
     "build": "node scripts/build-site.js",
-    "all": "node scripts/organize.js && node scripts/build-site.js"
+    "all": "node scripts/organize.js && node scripts/build-site.js",
+    "release": "git push origin main:release"
   }
 }

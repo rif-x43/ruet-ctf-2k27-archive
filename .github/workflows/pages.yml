@@ -1,8 +1,8 @@
-name: Deploy archive site
+name: Deploy archive site (release branch)
 
 on:
   push:
-    branches: [main]
+    branches: [release]
   workflow_dispatch:
 
 permissions:

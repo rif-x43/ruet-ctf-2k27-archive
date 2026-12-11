@@ -25,7 +25,7 @@ site/template.html    the site's source
 data/archive.json     challenge data the site and indexes are built from
 scripts/organize.js   step 1: raw export → challenges/ and data/
 scripts/build-site.js step 2: data + writeups → index.html, INDEX.md, ANNOUNCEMENTS.md
-.github/workflows/    rebuilds and deploys the site on every push
+.github/workflows/    rebuilds and deploys the site on every push to release
 raw/                  the original export and downloads (not committed)
 ```
 
@@ -33,7 +33,8 @@ raw/                  the original export and downloads (not committed)
 
 1. In the challenge's folder, add `writeup.md`. Images can sit next to it and be linked relatively.
 2. Put the flag either in `flag.txt` or on a line of the writeup: ``**Flag:** `RUETCTF{...}` ``
-3. `npm run build` to refresh `INDEX.md` and the site locally, then commit and push. GitHub Actions redeploys.
+3. `npm run build` to refresh `INDEX.md` and the site locally, then commit and push to `main`.
+4. When you want it live: `npm run release` (fast-forwards the `release` branch to `main`). GitHub Actions deploys the site from `release` only, so work on `main` never changes the live site until you release it.
 
 On the site the challenge gets a Writeup tab, flags in writeups stay blurred until clicked, and the flag box checks submissions. The site itself only holds the flag's SHA-256, but `flag.txt` and writeups are plain text in this repo.
 
