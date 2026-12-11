@@ -1,0 +1,10 @@
+{
+  "name": "ruet-ctf-2k27-archive",
+  "private": true,
+  "description": "Archive of the RUET CSE Fest 2K27 CTF challenges, with a practice site",
+  "scripts": {
+    "organize": "node scripts/organize.js",
+    "build": "node scripts/build-site.js",
+    "all": "node scripts/organize.js && node scripts/build-site.js"
+  }
+}

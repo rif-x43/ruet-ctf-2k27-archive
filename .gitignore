@@ -1,9 +1,6 @@
-# Raw platform export: contains the team token and every player's name.
-# organize.js turns it into the sanitized data/archive.json.
-ruet_ctf_all_challenges.json
-
-# Original downloads (organize.js copies them into challenges/*/files/)
-Challenge Assets/
+# Raw platform export and original downloads: they contain team and player data.
+# scripts/organize.js turns them into the public challenges/ and data/archive.json.
+raw/
 
 # Live malware: never commit
 challenges/Reverse/67-Malware-1/files/
@@ -11,6 +8,6 @@ challenges/Reverse/67-Malware-1/files/
 # Over GitHub's 100 MB file limit
 challenges/Forensics/122-IRONVEIL/files/
 
-
+node_modules/
 .DS_Store
 Thumbs.db

@@ -2,49 +2,56 @@
 
 Archive of all 81 challenges from RUET CSE Fest 2K27 CTF (GZCTF), across Web, Pwn, Reverse, Crypto, Forensics, OSINT, Misc, Hardware and Mobile, with attachments, hints and writeups, for practice.
 
-**Browse it:** https://rif-x43.github.io/ruet-ctf-2k27-archive/
+**Practice site:** https://rif-x43.github.io/ruet-ctf-2k27-archive/
+Browse by category, submit flags, mark challenges solved and track your progress (kept in your browser). Light and dark themes.
 
-Mark challenges as solved as you practise: progress is kept in your browser, with light and dark themes. Or start from the plain [challenge index](INDEX.md) and the organizers' [announcements](notices.md).
+**Without the site:** start at [INDEX.md](INDEX.md). Every challenge folder has a README with everything you need. The organizers' [announcements](ANNOUNCEMENTS.md) are kept too.
 
-## Layout
+## Structure
 
 ```
 challenges/<Category>/<id>-<Title>/
-  README.md        description, hints, attachment, and "My solution / flag"
-  writeup.md       optional: a full writeup (used instead of the README section)
-  challenge.json   the challenge as exported from the platform
-  files/           the handout
-data/archive.json  everything the website shows
-site/template.html the website
-INDEX.md           all challenges by category
-notices.md         organizer announcements from the event
+    README.md         description, hints, attachment, "My solution / flag"
+    challenge.json    the challenge as exported from the platform
+    files/            the handout
+    writeup.md        the writeup, once there is one        (optional)
+    flag.txt          the flag, once known                   (optional)
+
+INDEX.md              every challenge by category, with points and status
+ANNOUNCEMENTS.md      organizer announcements from the event
+index.html            the practice site (generated)
+
+site/template.html    the site's source
+data/archive.json     challenge data the site and indexes are built from
+scripts/organize.js   step 1: raw export → challenges/ and data/
+scripts/build-site.js step 2: data + writeups → index.html, INDEX.md, ANNOUNCEMENTS.md
+.github/workflows/    rebuilds and deploys the site on every push
+raw/                  the original export and downloads (not committed)
 ```
 
-## Adding a writeup
+## Adding a writeup or flag
 
-Either write under `## My solution / flag` in the challenge's `README.md`, or add a `writeup.md` next to it (images can sit beside it and be linked relatively). Put the flag on its own line:
+1. In the challenge's folder, add `writeup.md`. Images can sit next to it and be linked relatively.
+2. Put the flag either in `flag.txt` or on a line of the writeup: ``**Flag:** `RUETCTF{...}` ``
+3. `npm run build` to refresh `INDEX.md` and the site locally, then commit and push. GitHub Actions redeploys.
 
-```
-**Flag:** `RUETCTF{...}`
-```
-
-On push, GitHub Actions rebuilds the site. The challenge gets a Writeup tab, the flag is blurred until clicked, and a "Check a flag" box appears (it stores only the flag's SHA-256).
-
-To preview locally: `node build-site.js`, then open `index.html`.
+On the site the challenge gets a Writeup tab, flags in writeups stay blurred until clicked, and the flag box checks submissions. The site itself only holds the flag's SHA-256, but `flag.txt` and writeups are plain text in this repo.
 
 ## Not in this repo
 
 - **Malware-1 `Stage1.zip`**: a live malware sample, deliberately not committed.
 - **IRONVEIL `ironveil.pcap`**: 333 MB, over GitHub's file limit.
-- **Instances:** challenges marked "Instance offline" ran on live containers that shut down after the event. Their descriptions and handouts are still here.
+- **Live instances:** challenges marked "Instance offline" ran on servers that shut down after the event. Their descriptions and handouts are still here.
+- **Team and player data:** no scores, ranks, names or solve times from the event.
 
 ## Rebuilding from the raw export
 
-`organize.js` builds `challenges/`, `INDEX.md`, `notices.md` and `data/archive.json` from the platform export (`ruet_ctf_all_challenges.json`) and the downloaded `Challenge Assets/`. Neither is committed: the export holds team and player data, which this archive leaves out.
+Put the platform export at `raw/ruet_ctf_all_challenges.json` (and any downloads in `raw/Challenge Assets/`), then:
 
 ```
-node organize.js     # copy attachments into place, regenerate everything
-node build-site.js   # build index.html
+npm run all        # organize + build
 ```
+
+Node 18 or newer; there are no dependencies.
 
 Challenges were written by the RUET CSE Fest 2K27 CTF authors; this is an unofficial archive for practice.

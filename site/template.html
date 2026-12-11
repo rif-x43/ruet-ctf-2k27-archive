@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0a0b;--side:#0e0e10;--card:#141416;--card2:#1a1a1d;--line:#222226;--line2:#2e2e33;--ink:#ededef;--mute:#9a9aa3;--faint:#686871;--acc:#ff4fa3;--acc-ink:#ff6fb4;--acc-soft:rgba(255,79,163,.13);--acc-line:rgba(255,79,163,.32);--warn:#f5b84a;--warn-soft:rgba(245,184,74,.1);--shadow:0 10px 40px rgba(0,0,0,.5);--r:16px;--mono:"Geist Mono",ui-monospace,Consolas,monospace}
-:root[data-theme=light]{color-scheme:light;--bg:#f5f5f6;--side:#fbfbfc;--card:#fff;--card2:#f4f4f6;--line:#e7e7ea;--line2:#d9d9de;--ink:#111114;--mute:#5f5f68;--faint:#8c8c95;--acc:#e3237f;--acc-ink:#c4146b;--acc-soft:rgba(227,35,127,.08);--acc-line:rgba(227,35,127,.3);--warn:#a86a00;--warn-soft:rgba(214,145,20,.1);--shadow:0 10px 40px rgba(20,20,30,.12)}
+:root{color-scheme:dark;--bg:#0a0a0b;--side:#0e0e10;--card:#141416;--card2:#1a1a1d;--line:#222226;--line2:#2e2e33;--ink:#ededef;--mute:#9a9aa3;--faint:#686871;--acc:#ff4fa3;--acc-ink:#ff6fb4;--acc-soft:rgba(255,79,163,.13);--acc-line:rgba(255,79,163,.32);--warn:#f5b84a;--warn-soft:rgba(245,184,74,.1);--shadow:0 10px 40px rgba(0,0,0,.5);--r:16px;--mono:"Geist Mono",ui-monospace,Consolas,monospace;--web:#4c9bff;--pwn:#ff6b61;--rev:#a78bfa;--cry:#facc15;--for:#22d3ee;--osi:#4ade80;--misc:#fb923c;--hw:#a5b4cc;--mob:#2dd4bf}
+:root[data-theme=light]{color-scheme:light;--bg:#f5f5f6;--side:#fbfbfc;--card:#fff;--card2:#f4f4f6;--line:#e7e7ea;--line2:#d9d9de;--ink:#111114;--mute:#5f5f68;--faint:#8c8c95;--acc:#e3237f;--acc-ink:#c4146b;--acc-soft:rgba(227,35,127,.08);--acc-line:rgba(227,35,127,.3);--warn:#a86a00;--warn-soft:rgba(214,145,20,.1);--shadow:0 10px 40px rgba(20,20,30,.12);--web:#1d6fe0;--pwn:#d93a32;--rev:#7051d8;--cry:#a37a00;--for:#0b8aa3;--osi:#1c8f47;--misc:#d25f14;--hw:#56657d;--mob:#0f8a7f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -24,7 +24,9 @@ button{cursor:pointer}
 svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .bar-t{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
-.bar-t i{display:block;height:100%;border-radius:6px;background:var(--acc);transition:width .3s}
+.bar-t i{display:block;height:100%;border-radius:6px;background:var(--c,var(--acc));transition:width .3s}
+.ic{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--c,var(--acc));background:color-mix(in srgb,var(--c,var(--acc)) 15%,transparent)}
+.ic svg.i{width:16px;height:16px}
 
 /* shell */
 .app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100%}
@@ -33,17 +35,20 @@ aside{background:var(--side);border-right:1px solid var(--line);padding:20px 14p
 .brand .mk{width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 12px var(--mono)}
 .brand small{display:block;color:var(--mute);font-weight:400;font-size:12px}
 .search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 10px;height:44px;margin-bottom:8px;color:var(--faint)}
-.search input{flex:1;background:none;border:0;outline:0;font-size:16px;height:100%;color:var(--ink)}
+.search input{flex:1;width:100%;background:none;border:0;outline:0;font-size:15px;height:100%;color:var(--ink);text-overflow:ellipsis}
+.search kbd{flex:none}
 .search input::placeholder{color:var(--faint)}
 .search:focus-within{border-color:var(--line2)}
 kbd{font:500 11px var(--mono);color:var(--mute);border:1px solid var(--line2);border-radius:6px;padding:1px 6px}
 .nav-h{color:var(--faint);font-size:12px;padding:14px 12px 4px}
-.nav a{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;column-gap:11px;padding:8px 12px;border-radius:11px;color:var(--mute);text-decoration:none;position:relative}
-.nav a:hover{color:var(--ink);background:var(--card)}
-.nav a[aria-current=page]{color:var(--ink);background:linear-gradient(90deg,var(--card2) 55%,var(--acc-soft));box-shadow:inset 0 0 0 1px var(--line)}
-.nav a[aria-current=page]::after{content:"";position:absolute;right:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--acc)}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:11px;row-gap:6px;padding:9px 14px 10px 10px;border-radius:12px;border:1px solid transparent;color:var(--mute);text-decoration:none;position:relative;transition:background .15s,border-color .15s}
+.nav a .ic{grid-row:1/3}
+.nav a:hover{color:var(--ink);background:var(--card);border-color:var(--line)}
+.nav a[aria-current=page]{color:var(--ink);background:linear-gradient(90deg,var(--card2) 45%,color-mix(in srgb,var(--c) 16%,var(--card2)));border-color:var(--line2)}
+.nav a[aria-current=page]::after{content:"";position:absolute;right:-1px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--c)}
 .nav .n{font:12px var(--mono);color:var(--faint)}
-.nav .bar-t{grid-column:2/4;height:3px;margin-top:6px}
+.nav .bar-t{grid-column:2/4;height:3px}
 .side-foot{margin-top:auto;padding-top:16px;display:flex;flex-direction:column;gap:10px}
 .prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .prog .l{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
@@ -69,7 +74,8 @@ main{padding:28px clamp(16px,3vw,44px) 72px;max-width:1340px;width:100%}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .chip{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);display:inline-flex;align-items:center;gap:8px;font-size:13px;text-decoration:none}
 .chip:hover{color:var(--ink)}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--c) 16%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.chip .d{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .chip .n{font:12px var(--mono);opacity:.7}
 .ctl{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:3px}
@@ -79,16 +85,17 @@ select{height:38px;border-radius:11px;border:1px solid var(--line);background:va
 
 /* grid */
 .sec{display:flex;align-items:center;gap:12px;margin:30px 0 12px}
-.sec h3{margin:0;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.sec h3{margin:0;font-size:17px;font-weight:600;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .sec .bar-t{flex:1;max-width:220px;height:4px}
 .sec span{color:var(--faint);font:12px var(--mono)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .ch{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-height:156px;transition:border-color .15s,background .15s}
-.ch:hover{border-color:var(--line2);background:var(--card2)}
+.ch:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line));background:radial-gradient(120% 90% at 0 0,color-mix(in srgb,var(--c) 10%,transparent),transparent 65%),var(--card2)}
 .ch .open{all:unset;position:absolute;inset:0;border-radius:var(--r);cursor:pointer}
 .ch .open:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.ch .k{display:flex;align-items:center;gap:6px;color:var(--faint);font-size:12px;padding-right:36px}
-.ch .k svg.i{width:14px;height:14px}
+.ch .k{display:flex;align-items:center;gap:8px;color:var(--c);font-size:12px;font-weight:500;padding-right:40px}
+.ch .k .ic{width:24px;height:24px;border-radius:7px}
+.ch .k .ic svg.i{width:14px;height:14px}
 .ch .t{font-weight:500;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ch .f{margin-top:auto;display:flex;align-items:baseline;gap:6px}
 .ch .p{font-size:24px;font-weight:600;letter-spacing:-.02em}
@@ -98,6 +105,7 @@ select{height:38px;border-radius:11px;border:1px solid var(--line);background:va
 .tag{font-size:11px;color:var(--mute);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
 .tag.w{color:var(--warn);border-color:var(--warn)}
 .tag.a{color:var(--acc-ink);border-color:var(--acc-line)}
+.tag.ok{color:var(--osi);border-color:color-mix(in srgb,var(--osi) 45%,transparent)}
 .check{position:absolute;top:10px;right:10px;z-index:1;width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);background:var(--card);display:grid;place-items:center;color:var(--faint)}
 .check svg.i{width:16px;height:16px}
 .check:hover{color:var(--ink);border-color:var(--faint)}
@@ -111,7 +119,7 @@ select{height:38px;border-radius:11px;border:1px solid var(--line);background:va
 body.open .scrim{opacity:1;pointer-events:auto}
 body.open .drawer{transform:none}
 .dh{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.dh .k{color:var(--mute);font-size:13px;display:flex;gap:6px;align-items:center}
+.dh .k{color:var(--c);font-size:13px;font-weight:500;display:flex;gap:9px;align-items:center}
 .dh .sp{margin-left:auto}
 .db{overflow-y:auto;padding:22px 26px 56px;flex:1}
 .db h2{margin:0 0 12px;font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:600}
@@ -150,12 +158,15 @@ a.dl:hover{border-color:var(--line2)}
 .dl .sz{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap}
 .shot{display:block;margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card2)}
 .shot img{display:block;width:100%;max-height:420px;object-fit:contain}
-.flag{display:flex;gap:8px;margin-top:6px}
+.flagbox{background:radial-gradient(120% 140% at 100% 0,color-mix(in srgb,var(--c) 10%,transparent),transparent 60%),var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;margin:6px 0 22px}
+.flagbox label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;margin-bottom:10px}
+.flag{display:flex;gap:8px}
 .flag input{flex:1;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);padding:0 12px;font:16px var(--mono);outline:0}
 .flag input:focus{border-color:var(--line2)}
 .flag button{height:44px;border-radius:11px;border:0;background:var(--ink);color:var(--bg);padding:0 16px;font-weight:500}
 .flag-msg{font-size:13px;margin-top:8px;color:var(--mute);min-height:20px}
-.flag-msg.ok{color:var(--acc-ink)}
+.flag-msg.ok{color:var(--osi)}
+.flag-msg.bad{color:var(--pwn)}
 .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:11px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-size:14px}
 .btn:hover{border-color:var(--line2)}
 .btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -178,7 +189,7 @@ a.dl:hover{border-color:var(--line2)}
 <div class="app">
   <aside id="side">
     <a class="brand" href="#/"><span class="mk">RC</span><span>RUET CTF 2K27<small>Challenge archive</small></span></a>
-    <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search challenges" autocomplete="off" aria-label="Search challenges"><kbd>/</kbd></label>
+    <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search…" autocomplete="off" aria-label="Search challenges"><kbd>/</kbd></label>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot" id="foot"></div>
   </aside>
@@ -236,6 +247,7 @@ const ICON = {
   book: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5v-2Z"/><path d="M8 7h8"/>',
   img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
   github: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
   reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
 };
 const ico = (k, s) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"${s ? ` style="width:${s}px;height:${s}px"` : ''}>${ICON[k] || ICON.Misc}</svg>`;
@@ -246,6 +258,10 @@ const byId = new Map(CH.map(c => [c.id, c]));
 const cats = [...new Set(CH.map(c => c.category))].sort((a, b) => ((ORDER.indexOf(a) + 1) || 99) - ((ORDER.indexOf(b) + 1) || 99));
 const repoUrl = D.repo ? 'https://github.com/' + D.repo : null;
 const totalPts = CH.reduce((a, c) => a + c.score, 0);
+const CV = { Web: 'web', Pwn: 'pwn', Reverse: 'rev', Crypto: 'cry', Forensics: 'for', OSINT: 'osi', Misc: 'misc', Hardware: 'hw', Mobile: 'mob' };
+const cvar = c => CV[c] ? `var(--${CV[c]})` : 'var(--acc)';
+const tint = c => `style="--c:${cvar(c)}"`;
+const chipIco = (k, s) => `<span class="ic">${ico(k, s)}</span>`;
 
 /* ---------- state kept in this browser ---------- */
 const store = {
@@ -255,6 +271,8 @@ const store = {
 let solved = store.get('ctf-solved', {});            // { id: timestamp }
 const prefs = Object.assign({show: 'all', sort: 'score'}, store.get('ctf-ui', {}));
 const S = { cat: 'All', q: '', tab: 'challenge', open: null };
+let flags = store.get('ctf-flags', {});              // { id: flag you submitted }
+const verdict = new Map();                            // id -> true/false once checked against the answer key
 const isDone = id => !!solved[id];
 const toggle = id => { if (solved[id]) delete solved[id]; else solved[id] = Date.now(); store.set('ctf-solved', solved); };
 const stats = list => { const d = list.filter(c => isDone(c.id)); return { n: d.length, of: list.length, pts: d.reduce((a, c) => a + c.score, 0), pct: list.length ? Math.round(100 * d.length / list.length) : 0 }; };
@@ -264,7 +282,7 @@ const bar = (pct, label) => `<div class="bar-t" role="progressbar" aria-valuenow
 function renderSide() {
   const link = c => {
     const list = c === 'All' ? CH : CH.filter(x => x.category === c), st = stats(list);
-    return `<a href="${c === 'All' ? '#/' : '#/cat/' + encodeURIComponent(c)}" ${S.cat === c ? 'aria-current="page"' : ''}>${ico(c)}<span>${c === 'All' ? 'All challenges' : esc(c)}</span><span class="n">${st.n}/${st.of}</span>${bar(st.pct, c + ' progress')}</a>`;
+    return `<a ${tint(c)} href="${c === 'All' ? '#/' : '#/cat/' + encodeURIComponent(c)}" ${S.cat === c ? 'aria-current="page"' : ''}>${chipIco(c)}<span>${c === 'All' ? 'All challenges' : esc(c)}</span><span class="n">${st.n}/${st.of}</span>${bar(st.pct, c + ' progress')}</a>`;
   };
   $('#nav').innerHTML = `<div class="nav-h">Categories</div>` + ['All', ...cats].map(link).join('');
   const st = stats(CH), dark = document.documentElement.dataset.theme === 'dark';
@@ -282,16 +300,17 @@ function renderSide() {
 function card(c) {
   const done = isDone(c.id), f = c.file;
   const tags = [
+    flags[c.id] ? (verdict.get(c.id) ? '<span class="tag ok">Flag verified</span>' : verdict.get(c.id) === false ? '<span class="tag w">Flag mismatch</span>' : '<span class="tag a">Flag saved</span>') : '',
     c.writeup ? `<span class="tag a">${ico('book', 12)}Writeup</span>` : '',
     f?.image && f.status === 'ok' ? `<span class="tag">${ico('img', 12)}Image</span>` : '',
     f && !f.image ? `<span class="tag">${f.status === 'ok' ? 'Handout' : 'Handout not hosted'}</span>` : '',
     c.type === 'DynamicContainer' ? '<span class="tag" title="This challenge needed a live server, now offline">Instance offline</span>' : '',
     c.malware ? '<span class="tag w">Live malware</span>' : '',
   ].join('');
-  return `<article class="ch${done ? ' done' : ''}">
+  return `<article class="ch${done ? ' done' : ''}" ${tint(c.category)}>
     <button class="open" data-open="${c.id}" aria-label="Open ${esc(c.title)}"></button>
     <button class="check" data-toggle="${c.id}" aria-pressed="${done}" aria-label="${done ? 'Mark as not solved' : 'Mark as solved'}: ${esc(c.title)}" title="${done ? 'Solved. Click to undo' : 'Mark as solved'}">${ico('check')}</button>
-    <span class="k">${ico(c.category)}${esc(c.category)}</span>
+    <span class="k">${chipIco(c.category)}${esc(c.category)}</span>
     <span class="t">${esc(c.title)}</span>
     ${tags ? `<span class="tags">${tags}</span>` : ''}
     <span class="f"><span class="p">${c.score}<small>pts</small></span><span class="s">${num(c.solves)} solve${c.solves === 1 ? '' : 's'} in event</span></span>
@@ -310,11 +329,11 @@ function filtered(cat) {
 function renderMain() {
   const all = S.cat === 'All', list = all ? CH : CH.filter(c => c.category === S.cat), st = stats(list);
   const g = D.game || {};
-  const chips = ['All', ...cats].map(c => `<a class="chip" href="${c === 'All' ? '#/' : '#/cat/' + encodeURIComponent(c)}" aria-pressed="${S.cat === c}">${esc(c)}<span class="n">${c === 'All' ? CH.length : CH.filter(x => x.category === c).length}</span></a>`).join('');
+  const chips = ['All', ...cats].map(c => `<a class="chip" ${tint(c)} href="${c === 'All' ? '#/' : '#/cat/' + encodeURIComponent(c)}" aria-pressed="${S.cat === c}"><span class="d"></span>${esc(c)}<span class="n">${c === 'All' ? CH.length : CH.filter(x => x.category === c).length}</span></a>`).join('');
   const groups = (all ? cats : [S.cat]).map(cat => {
     const l = filtered(cat); if (!l.length) return '';
     const cs = stats(CH.filter(c => c.category === cat));
-    return `<div class="sec"><h3>${ico(cat)}${esc(cat)}</h3>${bar(cs.pct, cat + ' progress')}<span>${cs.n}/${cs.of}</span></div><div class="grid">${l.map(card).join('')}</div>`;
+    return `<div class="sec" ${tint(cat)}><h3>${chipIco(cat)}${esc(cat)}</h3>${bar(cs.pct, cat + ' progress')}<span>${cs.n}/${cs.of}</span></div><div class="grid">${l.map(card).join('')}</div>`;
   }).join('');
   $('#main').innerHTML = `<div class="top"><button class="tb sq menu" id="menu" aria-label="Open menu">${ico('menu')}</button>
       <div style="flex:1"><h1>${all ? esc(g.title || 'CTF archive') : esc(S.cat)}</h1>
@@ -345,19 +364,25 @@ function renderDrawer() {
   } else if (f) {
     file = `<div class="dl">${ico('file')}<span class="nm">${esc(f.name)}</span><span class="sz">${esc(fmtSize(f.size))}</span></div><p style="color:var(--mute);font-size:13px;margin:8px 0 0">${f.status === 'excluded' ? `Not hosted in this archive (${esc(f.why)}).` : 'Missing from the archive.'} <a href="${esc(f.url)}" target="_blank" rel="noopener" style="color:var(--acc-ink)">Original link</a> (may be offline).</p>`;
   }
-  const flagBox = c.flagHash ? `<h4>Check a flag</h4><form class="flag" id="flag-form"><input id="flag-in" placeholder="RUETCTF{...}" autocomplete="off" spellcheck="false" aria-label="Flag"><button>Check</button></form><div class="flag-msg" id="flag-msg" aria-live="polite"></div>` : '';
-  const challenge = `
+  const mine = flags[c.id], v = verdict.get(c.id);
+  const status = mine
+    ? (v === true ? ['ok', 'Correct flag. Verified against the answer key.'] : v === false ? ['bad', 'Your saved flag does not match the answer key. Try again.'] : c.flagHash ? ['', 'Checking…'] : ['', 'Saved in this browser. It will be checked once the answer key is added.'])
+    : ['', c.flagHash ? 'The answer key is in: you will know right away.' : 'No answer key yet. Your flag is saved here and checked once it is added.'];
+  const flagBox = `<div class="flagbox"><label for="flag-in">${ico('flag', 16)}Submit flag</label>
+      <form class="flag" id="flag-form"><input id="flag-in" value="${esc(mine || '')}" placeholder="RUETCTF{...}" autocomplete="off" spellcheck="false"><button>Submit</button></form>
+      <div class="flag-msg ${status[0]}" id="flag-msg" aria-live="polite">${esc(status[1])}</div></div>`;
+  const challenge = `${flagBox}
     ${c.malware ? '<div class="note w"><b>Live malware.</b> The attachment is a real sample. Only analyse it inside an isolated VM.</div>' : ''}
     ${c.type === 'DynamicContainer' ? '<div class="note">This challenge ran on a live server that went offline after the event. The description and handout are kept for practice.</div>' : ''}
     ${(c.notices || []).map(n => `<div class="note a"><b>Organizer notice:</b> ${esc(n.text)}</div>`).join('')}
     <h4>Description</h4><div class="md">${md(c.content)}</div>
     <h4>Hints</h4>${c.hints.length ? `<ul class="md">${c.hints.map(h => `<li>${md(h)}</li>`).join('')}</ul>` : '<p style="color:var(--mute);margin:0">None.</p>'}
-    <h4>Attachment</h4>${file}
-    ${flagBox}`;
+    <h4>Attachment</h4>${file}`;
   const writeup = c.writeup
     ? `<div class="md">${md(c.writeup, c.dir)}</div>`
     : `<div class="wu-empty">No writeup for this challenge yet.</div>`;
-  d.innerHTML = `<div class="dh"><span class="k">${ico(c.category)}${esc(c.category)}</span>
+  d.style.setProperty('--c', cvar(c.category));
+  d.innerHTML = `<div class="dh"><span class="k">${chipIco(c.category)}${esc(c.category)}</span>
       <span class="sp"></span>
       <button class="mark" id="d-mark" aria-pressed="${done}">${ico('check', 16)}${done ? 'Solved' : 'Mark as solved'}</button>
       <button class="tb sq" id="close" aria-label="Close">${ico('x')}</button></div>
@@ -414,8 +439,8 @@ document.addEventListener('click', e => {
   if (t.closest('#theme')) { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('ctf-theme', n); } catch (x) {} renderSide(); return; }
   if (t.closest('#reset')) {
     const b = t.closest('#reset');
-    if (resetArmed) { clearTimeout(resetArmed); resetArmed = null; solved = {}; store.set('ctf-solved', solved); refresh(); return; }
-    b.classList.add('danger'); b.title = 'Click again to clear all progress'; b.setAttribute('aria-label', 'Click again to clear all progress');
+    if (resetArmed) { clearTimeout(resetArmed); resetArmed = null; solved = {}; flags = {}; verdict.clear(); store.set('ctf-solved', solved); store.set('ctf-flags', flags); refresh(); return; }
+    b.classList.add('danger'); b.title = 'Click again to clear solved marks and saved flags'; b.setAttribute('aria-label', 'Click again to clear solved marks and saved flags');
     resetArmed = setTimeout(() => { resetArmed = null; renderSide(); }, 3000); return;
   }
   if (t.closest('#close') || t.id === 'scrim') { if (document.body.classList.contains('nav-open')) document.body.classList.remove('nav-open'); else back(); return; }
@@ -425,21 +450,32 @@ document.addEventListener('change', e => { if (e.target.id === 'sort') { prefs.s
 document.addEventListener('submit', async e => {
   if (e.target.id !== 'flag-form') return;
   e.preventDefault();
-  const c = byId.get(S.open), v = $('#flag-in').value.trim(), msg = $('#flag-msg');
+  const c = byId.get(S.open), v = $('#flag-in').value.trim();
+  const say = (t, k) => { const m = $('#flag-msg'); m.textContent = t; m.className = 'flag-msg ' + (k || ''); };
   if (!v) return;
-  if (!window.crypto?.subtle) { msg.textContent = 'Flag checking needs a secure page (https).'; return; }
-  if (await sha256(v) === c.flagHash) {
-    if (!isDone(c.id)) toggle(c.id);
-    refresh(); const m2 = $('#flag-msg'); m2.textContent = 'Correct. Marked as solved.'; m2.className = 'flag-msg ok';
-  } else { msg.textContent = 'Not quite. Try again.'; msg.className = 'flag-msg'; }
+  if (!/^[^\s{}]+\{.+\}$/.test(v)) return say('Flags look like RUETCTF{...}.', 'bad');
+  if (c.flagHash) {
+    if (!window.crypto?.subtle) return say('Checking needs the https site. Open the GitHub Pages link.', 'bad');
+    if (await sha256(v) !== c.flagHash) return say('Not quite. Try again.', 'bad');
+    verdict.set(c.id, true);
+  }
+  flags[c.id] = v; store.set('ctf-flags', flags);
+  if (!isDone(c.id)) toggle(c.id);
+  refresh();
+  say(c.flagHash ? 'Correct! Marked as solved.' : 'Saved and marked as solved. It will be checked once the answer key is added.', c.flagHash ? 'ok' : '');
 });
 $('#q').addEventListener('input', e => { S.q = e.target.value; renderMain(); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && S.open) back();
   else if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); }
 });
-window.addEventListener('storage', e => { if (e.key === 'ctf-solved') { solved = store.get('ctf-solved', {}); refresh(); } });
+window.addEventListener('storage', e => { if (e.key === 'ctf-solved' || e.key === 'ctf-flags') { solved = store.get('ctf-solved', {}); flags = store.get('ctf-flags', {}); refresh(); } });
 window.addEventListener('hashchange', route);
+(async () => {
+  if (!window.crypto?.subtle) return;
+  for (const [id, f] of Object.entries(flags)) { const c = byId.get(Number(id)); if (c?.flagHash) verdict.set(c.id, await sha256(f) === c.flagHash); }
+  if (verdict.size) refresh();
+})();
 route();
 }
 </script>

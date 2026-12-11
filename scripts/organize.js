@@ -1,12 +1,18 @@
 #!/usr/bin/env node
 /*
- * Organize the RUET CSE Fest 2K27 GZCTF export into per-challenge folders.
+ * Step 1 of 2: turn the raw GZCTF export into the archive.
  *
- *   node organize.js            # copy attachments (originals stay in "Challenge Assets")
- *   node organize.js --move     # move attachments instead of copying
+ *   npm run organize               (node scripts/organize.js)
+ *   node scripts/organize.js --move   move attachments instead of copying
  *
- * Writes challenges/<Category>/<id>-<Title>/{README.md,challenge.json,files/},
- * INDEX.md, notices.md and data/archive.json (what the website shows).
+ * Reads   raw/ruet_ctf_all_challenges.json   the platform export (not committed)
+ *         raw/Challenge Assets/<id>-<title>--<file>   downloads (optional: files
+ *                                            already in challenges/ are kept)
+ * Writes  challenges/<Category>/<id>-<Title>/{README.md,challenge.json,files/}
+ *         data/archive.json                  everything the site and indexes use
+ *
+ * Then run step 2, scripts/build-site.js, for index.html, INDEX.md and
+ * ANNOUNCEMENTS.md.
  *
  * Safe to re-run: it skips attachments already in place with the right size and
  * keeps everything under "## My solution / flag" in each README.
@@ -22,9 +28,9 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = __dirname;
-const JSON_FILE = path.join(ROOT, 'ruet_ctf_all_challenges.json');
-const ASSETS_DIR = path.join(ROOT, 'Challenge Assets');
+const ROOT = path.join(__dirname, '..');
+const JSON_FILE = path.join(ROOT, 'raw', 'ruet_ctf_all_challenges.json');
+const ASSETS_DIR = path.join(ROOT, 'raw', 'Challenge Assets');
 const OUT_DIR = path.join(ROOT, 'challenges');
 const SITE = 'https://ctfruetcsefest2k27.site';
 const MOVE = process.argv.includes('--move');
@@ -178,7 +184,7 @@ for (const ch of challenges) {
     L.push(`- Original URL: <${SITE}${url.trim()}>`);
     if (excludedWhy) L.push(`- 🚫 **Not in the git repo** (${excludedWhy}): the file exists only in a local copy of this archive.`);
   } else {
-    L.push(`- ⚠️ **MISSING locally**: \`${localFile}\` (${fmtSize(ch.context.fileSize)}) was not found in "Challenge Assets".`);
+    L.push(`- ⚠️ **MISSING locally**: \`${localFile}\` (${fmtSize(ch.context.fileSize)}) was not found in raw/Challenge Assets.`);
     L.push(`- Original URL: <${SITE}${url.trim()}>`);
   }
   L.push('');
@@ -194,6 +200,7 @@ for (const ch of challenges) {
   const archive = {
     site: SITE,
     game: { title: g.title, start: g.start, end: g.end },
+    announcements,
     challenges: rows.map(r => ({
       id: r.ch.id, title: r.ch.title, category: r.category, score: r.ch.score, type: r.ch.type,
       solves: r.ch._solved, content: r.ch.content, hints: r.ch.hints || [],
@@ -211,36 +218,6 @@ for (const ch of challenges) {
   fs.mkdirSync(path.join(ROOT, 'data'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'data', 'archive.json'), JSON.stringify(archive, null, 1) + '\n');
 }
-
-// ---------- INDEX.md ----------
-const catOrder = ['Web', 'Pwn', 'Reverse', 'Crypto', 'Forensics', 'OSINT', 'Misc', 'Hardware', 'Mobile'];
-const cats = [...new Set(rows.map(r => r.category))].sort((a, b) => {
-  const ia = catOrder.indexOf(a), ib = catOrder.indexOf(b);
-  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
-});
-const I = [];
-I.push(`# ${data.game ? data.game.title : 'CTF'} — Challenge Index`, '');
-I.push('**Solves** = how many teams solved it during the event. Attachment: 📎 present, 🚫 kept out of git, ⚠️ missing, — none. 🐳 = live instance (offline now).', '');
-I.push('See also: [notices.md](notices.md)', '');
-for (const cat of cats) {
-  const rs = rows.filter(r => r.category === cat).sort((a, b) => a.ch.score - b.ch.score || a.ch.title.localeCompare(b.ch.title));
-  I.push(`## ${cat} (${rs.length})`, '');
-  I.push('| ID | Title | Points | Solves | Att. | README |', '|---:|---|---:|---:|:-:|---|');
-  for (const r of rs) {
-    const att = r.excludedWhy ? '🚫 local only' : r.status === 'ok' ? '📎' : r.status === 'missing' ? '⚠️ missing' : '—';
-    const dyn = r.ch.type === 'DynamicContainer' ? ' 🐳' : '';
-    I.push(`| ${r.ch.id} | ${mdCell(r.ch.title)}${dyn} | ${r.ch.score} | ${r.ch._solved ?? '?'} | ${att} | [README](${relLink(path.join(r.dirRel, 'README.md'))}) |`);
-  }
-  I.push('');
-}
-fs.writeFileSync(path.join(ROOT, 'INDEX.md'), I.join('\n'));
-
-// ---------- notices.md (organizer announcements only) ----------
-const N = ['# Announcements', '', 'Organizer announcements during the event, Bangladesh time (UTC+6), oldest first.', ''];
-for (const n of announcements) {
-  N.push(`- \`${fmtTime(n.time)}\` — ${n.type === 'NewChallenge' ? `New challenge released: **${n.text}**` : n.text.replace(/\n/g, ' ')}`);
-}
-fs.writeFileSync(path.join(ROOT, 'notices.md'), N.join('\n') + '\n');
 
 // ---------- report ----------
 const by = s => rows.filter(r => r.status === s).length;

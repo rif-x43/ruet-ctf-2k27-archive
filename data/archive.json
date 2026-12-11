@@ -5,6 +5,138 @@
   "start": 1796716800000,
   "end": 1796760000000
  },
+ "announcements": [
+  {
+   "time": 1796725827378,
+   "type": "Normal",
+   "text": "Osint Chall: Twin Meridian's flag format has been updated!!"
+  },
+  {
+   "time": 1796735491022,
+   "type": "Normal",
+   "text": "Instance Limit Increased: Each team can run a maximum of 3 challenge instances simultaneously."
+  },
+  {
+   "time": 1796742005295,
+   "type": "NewChallenge",
+   "text": "Forensic 09: Chotto Shonamoni"
+  },
+  {
+   "time": 1796742008168,
+   "type": "NewChallenge",
+   "text": "Forensic 10: Another Password"
+  },
+  {
+   "time": 1796742016315,
+   "type": "NewChallenge",
+   "text": "Talaimari Blackout"
+  },
+  {
+   "time": 1796742020280,
+   "type": "NewChallenge",
+   "text": "Point of No Return"
+  },
+  {
+   "time": 1796742027595,
+   "type": "NewChallenge",
+   "text": "I AM INEVITABLE"
+  },
+  {
+   "time": 1796742032872,
+   "type": "NewChallenge",
+   "text": "AXIOM II: The Ninth Axiom"
+  },
+  {
+   "time": 1796742062000,
+   "type": "NewChallenge",
+   "text": "Paradox Engine"
+  },
+  {
+   "time": 1796742066011,
+   "type": "NewChallenge",
+   "text": "Bela Sheshe: Project PG-1964"
+  },
+  {
+   "time": 1796742125107,
+   "type": "NewChallenge",
+   "text": "The Calculator"
+  },
+  {
+   "time": 1796742129384,
+   "type": "NewChallenge",
+   "text": "Those Were Days"
+  },
+  {
+   "time": 1796742132529,
+   "type": "NewChallenge",
+   "text": "Palimpsest"
+  },
+  {
+   "time": 1796742141959,
+   "type": "NewChallenge",
+   "text": "Sigreturn Sanctum"
+  },
+  {
+   "time": 1796742143523,
+   "type": "NewChallenge",
+   "text": "Oracle's Table"
+  },
+  {
+   "time": 1796742145709,
+   "type": "NewChallenge",
+   "text": "Latveria Treasury"
+  },
+  {
+   "time": 1796742162462,
+   "type": "NewChallenge",
+   "text": "VendorHub"
+  },
+  {
+   "time": 1796742164892,
+   "type": "NewChallenge",
+   "text": "Snapshotter"
+  },
+  {
+   "time": 1796742180534,
+   "type": "NewChallenge",
+   "text": "Chromatic Ledger"
+  },
+  {
+   "time": 1796742195233,
+   "type": "NewChallenge",
+   "text": "Ruins"
+  },
+  {
+   "time": 1796742198844,
+   "type": "NewChallenge",
+   "text": "GeoGuessr II"
+  },
+  {
+   "time": 1796742202401,
+   "type": "NewChallenge",
+   "text": "GeoGuessr III"
+  },
+  {
+   "time": 1796742223965,
+   "type": "NewChallenge",
+   "text": "Contingency"
+  },
+  {
+   "time": 1796742254820,
+   "type": "NewChallenge",
+   "text": "Those Were Days"
+  },
+  {
+   "time": 1796748191318,
+   "type": "NewChallenge",
+   "text": "Dual-Ledger Cubic Settlement"
+  },
+  {
+   "time": 1796757410727,
+   "type": "NewChallenge",
+   "text": "Feedback"
+  }
+ ],
  "challenges": [
   {
    "id": 54,
