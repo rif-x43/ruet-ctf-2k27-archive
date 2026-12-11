@@ -1,0 +1,19 @@
+{
+  "id": 92,
+  "title": "Dual-Ledger Cubic Settlement",
+  "content": "Two independent clearinghouses, **Alpha** and **Beta**, are responsible for maintaining regional settlement records for the RUET Demo Clearinghouse.\n\nAlthough they operate separately, both systems rely on a shared set of confidential values to ensure that their settlement records remain consistent.\n\nRecently, a routine audit revealed something unusual.\n\nBoth clearinghouses have published their settlement records, along with several parameters required for independent verification. The systems appear to be functioning normally, but the published data may contain more information than originally intended.\n\nYour task is to investigate the two settlement records, uncover the hidden information, and recover the confidential values shared between Alpha and Beta.\n\nOnce recovered, use the provided verification data to validate your findings and retrieve the encrypted flag.\n\n---\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** SPIDER_MAN",
+  "category": "Crypto",
+  "hints": [],
+  "score": 127,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/c0785d39a12605899aa16bddc71fbe3f3c734226ae08c2ddb6e8acb1580fbfda/Archive.zip",
+    "fileSize": 2952
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Crypto",
+  "_solved": 41
+}

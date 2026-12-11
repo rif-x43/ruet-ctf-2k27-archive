@@ -1,0 +1,19 @@
+{
+  "id": 13,
+  "title": "Turing's Cage",
+  "content": "We built a \"provably safe\" toy CPU. Feed it your bytecode and it runs inside a padded cell — registers kept in bounds, memory sandboxed, not a syscall in sight. Sixteen registers, no source, nothing but the stripped machine itself to study. Binary only all mitigations on. Escape the cage.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** DOCTOR_STRANGE",
+  "category": "Pwn",
+  "hints": [],
+  "score": 175,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/29711699b78e1d5bec48ed013f3de9ff851d6a008568c805289a6d61b82c3944/public.zip",
+    "fileSize": 1071363
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Pwn",
+  "_solved": 26
+}

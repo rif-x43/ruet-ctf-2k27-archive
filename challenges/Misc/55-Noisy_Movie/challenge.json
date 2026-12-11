@@ -1,0 +1,19 @@
+{
+  "id": 55,
+  "title": "Noisy Movie",
+  "content": "My friend said that he recently watched a movie, he hated it, cause the movie was too \"noisy\". So i said, just lower the volume and the noise will be gone. \nHe replied, \"You didn't understand.\"\n\nWhat did I miss? Huh??\n\n**🚩 Flag format: RUETCTF{something}** \\\nFile password: unpack_me_yo \n\n**Author:** ANT_MAN",
+  "category": "Misc",
+  "hints": [],
+  "score": 100,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/4cbdae735a6f7d8f1384fb3d0ce48cc6ef44de68e44c0569fe29d3431abb99e3/movie.7z",
+    "fileSize": 9780948
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Misc",
+  "_solved": 93
+}

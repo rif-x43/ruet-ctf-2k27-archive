@@ -1,0 +1,19 @@
+{
+  "id": 37,
+  "title": "Captain Bakiman",
+  "content": "# Captain Bakiman\n\nCaptain America Bangladesh-e eshechilo duniya bachate. Kintu Doom Mama-r dokan-e **baki khaite khaite** shobar kase tar naam ekhon **Captain Bakiman**.\n\nEkdin Mama-r dokan-e dhal rekhe Captain gelo turf book dite. Match shesh kore fire dekhe...\n\n**Captain:** \"Mama, amar dhal koi?\"\n\n**Mama:** \"Dhal ar dhal nai. Oita ekhon amar tehari-r patil-er dhakna!\"\n\n**Captain:** \"Dhal-ta den, Mama. Duniya bachaite hobe.\"\n\n**Mama:** \"Age amar tehari bachao. Dhakna shorale thanda hoye jabe.\"\n\n**Captain:** \"Eita dhakna na, dhal!\"\n\n**Mama:** \"22 jon-er nasta baki. Ekhon eita dhakna.\"\n\n**Kalu:** \"Bhai, tinta tala-o mara. Dhal niye dour dile patil-o shathe jabe!\"\n\n\n**Tinta tala na khulle dhakna niye palanor upay nai!**\n\n---\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:**  `IRON_MAN`",
+  "category": "Crypto",
+  "hints": [],
+  "score": 100,
+  "type": "DynamicAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/984139434d6561b6fd5f830760eb1e135cf17d0ffea930a36f63c37780f96351/Turf_war.zip",
+    "fileSize": 23709
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Crypto",
+  "_solved": 159
+}

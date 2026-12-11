@@ -1,0 +1,19 @@
+{
+  "id": 5,
+  "title": "Prism",
+  "content": "PRISM is a sleek little note-sharing app that promises your snippets are always clean and safe — every note you publish is run through the sanitizer and stamped Sanitized  before another soul sees it. Spot a note that's out of line? Report it, and a moderator will come take a look for themselves. Write your notes, pass them around, and find out how much that little checkmark is really worth.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** DOCTOR_STRANGE",
+  "category": "Web",
+  "hints": [],
+  "score": 279,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/23b5fd96927a37603dabcc9551037c22cc35f1d1cedd34544104a18f320d0bbb/public.zip",
+    "fileSize": 12822
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Web",
+  "_solved": 13
+}

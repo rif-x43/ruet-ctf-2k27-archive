@@ -1,0 +1,19 @@
+{
+  "id": 24,
+  "title": "2k27 RUN",
+  "content": "RUN RUN RUN !!!\n\n**Category:** Game\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** CAPTAIN_AMERICA",
+  "category": "Hardware",
+  "hints": [],
+  "score": 111,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Hardware",
+  "_solved": 54
+}

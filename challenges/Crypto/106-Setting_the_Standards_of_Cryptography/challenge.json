@@ -1,0 +1,19 @@
+{
+  "id": 106,
+  "title": "Setting the Standards of Cryptography",
+  "content": "**Warmup I**\n\nEvery descent into the dark begins with one well-lit step.\n\nBefore the Doomsday puzzles of **RUET CSE Fest 2027** pull you under, here is your warm-up.\n\nA victory token broke into two halves on its way to the vault. The two couriers wrote their halves in different *standard* encodings so neither could read the other's.\n\nBoth halves were recovered.\n\n---\n\n**Piece 1**\n\n`UlVFVENURnszMWQ0X0swcnQzMF9KMGQxX0ExXw==`\n\n**Piece 2**\n\n`6c3467335f7434316c335f34725f6b3135755f62306c34725f6e34317d`\n\n---\n\nOne piece speaks in an alphabet as wide as the squares on a chessboard; the other writes every byte as two marks.\n\nDecode both, join Piece 1 before Piece 2, and the flag is yours.\n\n*\"Know the standards before you break them.\"*\n\n---\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:**  `IRON_MAN`",
+  "category": "Crypto",
+  "hints": [],
+  "score": 10,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 0,
+  "deadline": null,
+  "_category": "Crypto",
+  "_solved": 164
+}

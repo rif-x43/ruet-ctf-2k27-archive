@@ -1,0 +1,19 @@
+{
+  "id": 43,
+  "title": "The Broken Keyboard 2.0",
+  "content": "During our RUET CSE lab final, my project partner couldn't beat my marks with code, so he pulled a petty stunt while I stepped out of the lab.\n\nHe swapped my keyboard with a sabotaged one he built himself, spilled cold coffee onto it, typed a rant straight into my open notes file, saved the scrambled buffer, and walked out laughing:\n\n*\"Bhai, tomar code dekhlei matha ghure. Ebar bujho moja!\"*\n\nAnother friend caught him mid-prank and snapped a quick photo of the beat-up keyboard before the remaining legends got wiped off.\n\nMy notes script still locks drafts using the same old key from the first version, feeding each plaintext character forward into the next.\n\nI managed to run one short test line on the sabotaged keyboard and capture the raw text before the lab PC locked.\n\n**Clean up the mess and recover the insider flag phrase before the 5 AM portal closes.**\n\n---\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:**  `IRON_MAN`",
+  "category": "Crypto",
+  "hints": [],
+  "score": 500,
+  "type": "DynamicAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/f6b0aaf82daa3b190ca4a127818800db341e48d33765d7ced50a1b47649c2e4d/keyboard.zip",
+    "fileSize": 2815227
+  },
+  "limit": 0,
+  "deadline": null,
+  "_category": "Crypto",
+  "_solved": 0
+}

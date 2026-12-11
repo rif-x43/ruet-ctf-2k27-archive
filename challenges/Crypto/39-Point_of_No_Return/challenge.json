@@ -1,0 +1,19 @@
+{
+  "id": 39,
+  "title": "Point of No Return",
+  "content": "A unipotent group marches toward a singularity. Past this point of no return, only a quotient curve remembers the way back.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** HULK\n",
+  "category": "Crypto",
+  "hints": [],
+  "score": 500,
+  "type": "DynamicAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/77be85fb6bf89c72df48eadff70eecff29c0567c7be2632de1fb1158a2f5b950/handout.zip",
+    "fileSize": 82443
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Crypto",
+  "_solved": 0
+}

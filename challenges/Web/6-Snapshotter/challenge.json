@@ -1,0 +1,19 @@
+{
+  "id": 6,
+  "title": "Snapshotter",
+  "content": "SNAPSHOTTER turns any link into a clean little preview card — paste a URL and the service fetches the page for you, pulls out the title, the thumbnail, the good bits, and hands it back. It won't wander just anywhere, of course; the fetcher has been told to stay out of the neighborhoods it isn't supposed to visit. Give it a link and see where it'll go.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** DOCTOR_STRANGE",
+  "category": "Web",
+  "hints": [],
+  "score": 500,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/c96c9d316824810d675d1eccf17fe043a08070ed1e623980711ee03f7351e5fb/public.zip",
+    "fileSize": 10395
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Web",
+  "_solved": 0
+}

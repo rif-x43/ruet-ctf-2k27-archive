@@ -1,0 +1,19 @@
+{
+  "id": 116,
+  "title": "Forensic 08: Zipzap",
+  "content": "Your task is to examine the suspicious downloaded file, investigate its contents and uncover the hidden secret.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** AVENGERS",
+  "category": "Forensics",
+  "hints": [],
+  "score": 245,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Forensics",
+  "_solved": 14
+}

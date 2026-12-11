@@ -1,0 +1,19 @@
+{
+  "id": 110,
+  "title": "Beyond The Image",
+  "content": "You were never supposed to look beyond the surface.\nWhat you see is not what remains, and what remains may not be what you seek. Somewhere between the visible and the hidden, the truth has been buried.\nFind it.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** HAWKEYE\n\n> **Note: The challenge has been updated.** ",
+  "category": "Misc",
+  "hints": [],
+  "score": 334,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/41870b630eadd4328c438dcadfbfb91f6fe19bf66ead6274536b566abcc899d6/chal.jpeg",
+    "fileSize": 6563134
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Misc",
+  "_solved": 9
+}

@@ -1,0 +1,19 @@
+{
+  "id": 84,
+  "title": "I AM INEVITABLE",
+  "content": "*\"Dread it. Run from it. The ciphertext arrives all the same.\"*\n\nThanos snapped the network, leaving behind a fractured transmission, a torn invitation, a bunker recording, and a reel of static that refuses to sit still.\n\n**Put the pieces back together, pass the alignment console, and claim what survived the snap.**\n\n---\n\n**Challenge Resources**\n\n- **Shared Roster Archive:** [Download Archive](https://inevitable.ctfruetcsefest2k27.site/gallery_pack.zip)\n- **Alignment Console:** [Access Console](https://inevitable.ctfruetcsefest2k27.site)\n\n---\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:**  `IRON_MAN`",
+  "category": "Crypto",
+  "hints": [],
+  "score": 427,
+  "type": "DynamicAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/e613790e5225ae249097d6c16b11e25b67a3e9325363fc36fb49e12f26077ba3/i_am_Iron_Man.zip ",
+    "fileSize": 2365095
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Crypto",
+  "_solved": 4
+}

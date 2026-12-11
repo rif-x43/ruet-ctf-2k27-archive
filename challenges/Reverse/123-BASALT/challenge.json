@@ -1,0 +1,19 @@
+{
+  "id": 123,
+  "title": "BASALT",
+  "content": "A native executable. A fixed-length input. One expected result. The program is waiting for the right input. Can you find it?\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** NICK_FURY",
+  "category": "Reverse",
+  "hints": [],
+  "score": 100,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/cbf453a8c519b3013d0f8c90f35378decfd25658226893610a40fda230de02ca/basalt",
+    "fileSize": 353520
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Reverse",
+  "_solved": 102
+}

@@ -1,0 +1,19 @@
+{
+  "id": 93,
+  "title": "Bela Sheshe: Project PG-1964",
+  "content": "Ten minutes before the Padma grid went dark, the RUET Radio Club bounced one last rooftop transmission from Talaimari across T-Badh toward Char Khidirpur before the bunker sealed behind its Rev.4 `PG-1964` microcontroller.\n\nEverything that survived on the capture rig is inside `bela_sheshe_pg1964.zip`.\n\nSort the noise from the signal, recover the lost firmware upgrade, and **pull the final phrase out of the dark.**\n\n---\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:**  `IRON_MAN`",
+  "category": "Misc",
+  "hints": [],
+  "score": 334,
+  "type": "DynamicAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/d322e20c3b10f22567eca245ae59799076fcbed4b4591997b868a7a5520bb323/bela_sheshe_pg1964.zip",
+    "fileSize": 9754984
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Misc",
+  "_solved": 9
+}

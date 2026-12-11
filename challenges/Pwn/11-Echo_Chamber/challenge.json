@@ -1,0 +1,19 @@
+{
+  "id": 11,
+  "title": "Echo Chamber",
+  "content": "Echo Chamber is a minimalist echo daemon: whatever you send, it repeats straight back to you, faithfully — maybe a little too faithfully. But the room is sealed,and there's no walking out the front door. Make yourself heard, and listen closely to what comes back.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** DOCTOR_STRANGE",
+  "category": "Pwn",
+  "hints": [],
+  "score": 138,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/a24fddaee29a226b5e3bfc92e84504d5c008208c2b51124e4c8c6c6ab37356f3/public.zip",
+    "fileSize": 1071361
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Pwn",
+  "_solved": 36
+}

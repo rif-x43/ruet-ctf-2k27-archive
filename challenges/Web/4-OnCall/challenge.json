@@ -1,0 +1,19 @@
+{
+  "id": 4,
+  "title": "OnCall",
+  "content": "ONCALL keeps your engineering team covered around the clock — sign up, check you, acknowledge your alerts, and keep the pager warm. The on-call admins hold the emergency break-glass runbook behind lock and key; everyone else just work on shift duty. Locked out before your shift? Self-service password reset gets you back in without waking an admin at 3 a.m. The rest is up to you.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** DOCTOR_STRANGE",
+  "category": "Web",
+  "hints": [],
+  "score": 122,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/a5d632c89150067f71c9dbb33ba3e0ac48cf43dfa8e8c1d5e1637a995e008bc7/public.zip",
+    "fileSize": 4087
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Web",
+  "_solved": 44
+}

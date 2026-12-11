@@ -1,0 +1,19 @@
+{
+  "id": 118,
+  "title": "Forensic 10: Another Password",
+  "content": "Dr. Doom's Windows login credentials appear to have been compromised. However, the actual password is nowhere to be found.\n\nDuring the investigation, several suspicious clues were discovered scattered across his directories. These remnants may reveal how the password was exposed.\n\nCan you piece together the evidence and uncover the exposed password?\n\n**Flag Format:** `RUETCTF{password}`\n\n**Author:** AVENGERS",
+  "category": "Forensics",
+  "hints": [],
+  "score": 422,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Forensics",
+  "_solved": 4
+}

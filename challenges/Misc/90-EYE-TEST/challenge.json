@@ -1,0 +1,19 @@
+{
+  "id": 90,
+  "title": "EYE-TEST",
+  "content": "Our beloved Digital Image Processing  course lecturer gave me a lift while I was heading to my hall and he was on his way home.\nZip password hidden in the dooms.jpg\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** SPIDER_MAN",
+  "category": "Misc",
+  "hints": [],
+  "score": 427,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/e3dd7a99e5525b09171346c176448648bbd453cadad7e4bc4eae4d1c3092d873/chall.zip",
+    "fileSize": 1944351
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Misc",
+  "_solved": 4
+}

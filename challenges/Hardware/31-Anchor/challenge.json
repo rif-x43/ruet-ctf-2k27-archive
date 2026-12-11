@@ -1,0 +1,19 @@
+{
+  "id": 31,
+  "title": "Anchor",
+  "content": "Sector-4 telemetry confirms Victor von Doom bypassed the Multiverse Temporal Anchor shortly before the dimensional collapse. \nRecover the override key.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** `LOKI`",
+  "category": "Hardware",
+  "hints": [],
+  "score": 116,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/c5c6a8e1e3cac3cac3d9934d8e5813a7511513989665664fe6533cf6686263c6/attachments.zip",
+    "fileSize": 150500
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Hardware",
+  "_solved": 45
+}

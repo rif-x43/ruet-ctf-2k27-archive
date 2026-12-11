@@ -1,0 +1,19 @@
+{
+  "id": 120,
+  "title": "OBSIDIAN PENTAD",
+  "content": "Welcome to **OBSIDIAN PENTAD**, a five-layer sequential cryptography challenge.\n\nEach layer introduces a new cryptographic puzzle. You must work through all five stages in the correct order to uncover the final flag.\n\nKeep track of your competition session throughout the challenge.\n\n---\n\n**Challenge Resources**\n\n- **URL:** [Access Challenge](https://pentad.ctfruetcsefest2k27.site/)\n- **Challenge Host:** `pentad.ctfruetcsefest2k27.site`\n\n---\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** SPIDER_MAN",
+  "category": "Crypto",
+  "hints": [],
+  "score": 500,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/1dcb29252f08f7674dfea9c1cb3353a7159c6ff58dc8ffac5bff33301088b7c7/client_template.py",
+    "fileSize": 1881
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Crypto",
+  "_solved": 1
+}

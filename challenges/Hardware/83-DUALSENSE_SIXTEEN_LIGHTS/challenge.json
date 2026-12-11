@@ -1,0 +1,19 @@
+{
+  "id": 83,
+  "title": "DUALSENSE: SIXTEEN LIGHTS",
+  "content": "Recovered capture artifacts from an internal PS5 DualSense diagnostic test rig.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** HULK\n",
+  "category": "Hardware",
+  "hints": [],
+  "score": 166,
+  "type": "DynamicAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/1bf2c461cdd0d65a6130422f678b058f1e8622af592f134961ea6a34911fd738/handout.zip",
+    "fileSize": 1468468
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Hardware",
+  "_solved": 19
+}

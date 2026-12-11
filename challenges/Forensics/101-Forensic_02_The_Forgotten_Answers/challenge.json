@@ -1,0 +1,19 @@
+{
+  "id": 101,
+  "title": "Forensic 02: The Forgotten Answers",
+  "content": "During the forensic examination of a recovered workstation, investigators discovered that one of the users had security questions configured for password recovery.\n\nThe answers may reveal more about the account owner and could provide valuable clues during the investigation.\n\nYour task is to examine the available forensic artefacts and recover all three security question answers associated with the account.\n\n\n**Flag Format:** `RUETCTF{username_ans1_ans2_ans3}`\n\n**Author:** AVENGERS",
+  "category": "Forensics",
+  "hints": [],
+  "score": 104,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Forensics",
+  "_solved": 47
+}

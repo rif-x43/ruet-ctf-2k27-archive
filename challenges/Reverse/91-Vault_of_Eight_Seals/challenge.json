@@ -1,0 +1,19 @@
+{
+  "id": 91,
+  "title": "Vault of Eight Seals",
+  "content": "> Deep inside an air-gapped archive, we recovered a single relic binary—no server, no network, no manual. Legend says it guards an ancient vault behind eight sequential seals, each forged from the ashes of the one before it.\n>\n> Those who tried to force a lock or skip a chamber were never turned away; the vault simply smiled and handed them forged treasures while silently poisoning every key downstream. Only a true 28-character key—and the final seed `x0` whispered after the seventh chamber—can unseal what lies at the core.\n>\n> ```text\n> ./chal <28-char key>  # walk the chambers & read seventh leak\n> ./chal <28-char key> <x0 hex>   # break eighth seal\n> ```\n>\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** STAR_LORD",
+  "category": "Reverse",
+  "hints": [],
+  "score": 104,
+  "type": "DynamicAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/0c4c3377e26d06b6571d74b23dcb9fa75187b49c73bc0f015f9e45e2378ed159/chal",
+    "fileSize": 43440
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Reverse",
+  "_solved": 69
+}

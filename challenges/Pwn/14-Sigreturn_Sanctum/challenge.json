@@ -1,0 +1,19 @@
+{
+  "id": 14,
+  "title": "Sigreturn Sanctum",
+  "content": "A sealed sanctum repeats what you once were. Whisper your name and it vows to return you to yourself — every last part of you restored in a single breath. But the room is bare: a generous overflow, and almost nothing lying around to build with. Statically linked, NX on, no canary. Find the one way back out.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** DOCTOR_STRANGE",
+  "category": "Pwn",
+  "hints": [],
+  "score": 161,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/ecd7a32d80bf52e63d20c53424f7454470da70f83710cd1774a0025b056ea516/sanctum.zip",
+    "fileSize": 327475
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Pwn",
+  "_solved": 29
+}

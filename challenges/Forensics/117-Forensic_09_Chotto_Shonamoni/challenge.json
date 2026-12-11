@@ -1,0 +1,19 @@
+{
+  "id": 117,
+  "title": "Forensic 09: Chotto Shonamoni",
+  "content": "Something important has gone missing. The user believes the secret file is still somewhere on the workstation, but despite searching, they have been unable to locate it.\n\nYour task is to investigate the forensic evidence, locate the missing file and recover the secret stored within it.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** AVENGERS",
+  "category": "Forensics",
+  "hints": [],
+  "score": 292,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Forensics",
+  "_solved": 10
+}

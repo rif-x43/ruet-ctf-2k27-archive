@@ -1,0 +1,19 @@
+{
+  "id": 105,
+  "title": "Forensic 05: Attacker Info",
+  "content": "After executing the file, Windows Security was triggered, indicating potentially malicious activity on the workstation.\n\nYour task is to identify the attacker's IP address and port.\n\n**Flag Format:** `RUETCTF{IP_PORT}`\n\n**Author:** AVENGERS",
+  "category": "Forensics",
+  "hints": [],
+  "score": 109,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Forensics",
+  "_solved": 38
+}

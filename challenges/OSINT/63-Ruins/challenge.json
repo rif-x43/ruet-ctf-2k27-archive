@@ -1,0 +1,19 @@
+{
+  "id": 63,
+  "title": "Ruins",
+  "content": "Find the place; the place will lead you to the flag.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** `LOKI`",
+  "category": "OSINT",
+  "hints": [],
+  "score": 319,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/07ee7e0d74606f3a640ab3d02ad876658a7835c80d954978b1e3ab1b389f1266/Ruins.jpg",
+    "fileSize": 259213
+  },
+  "limit": 10,
+  "deadline": null,
+  "_category": "OSINT",
+  "_solved": 10
+}

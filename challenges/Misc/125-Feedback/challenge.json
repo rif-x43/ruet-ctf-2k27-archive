@@ -1,0 +1,19 @@
+{
+  "id": 125,
+  "title": "Feedback",
+  "content": "Kharap feedback diley flag dibo na.\n\n[Link](https://docs.google.com/forms/d/e/1FAIpQLSc-BmbC2kfe6tnibN911_LlRPIId3UPRJrGGVxM3PPykY06kw/viewform?usp=publish-editor)\n\nFormat: RUETCTF{...}",
+  "category": "Misc",
+  "hints": [],
+  "score": 20,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 0,
+  "deadline": null,
+  "_category": "Misc",
+  "_solved": 33
+}

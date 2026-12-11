@@ -1,0 +1,19 @@
+{
+  "id": 45,
+  "title": "Postmark: San Rafael",
+  "content": "A folder turned up from county records: a 1970 inter-office memo, a photostat of a greeting card mailed to the Chronicle, and two torn notebook pages from a search on Alder St. Homicide never finished the card.\n\nRead the notes, undo the order the card was written in, and decode the message. Submit the flag exactly as it appears in the plaintext.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** HULK\n",
+  "category": "Crypto",
+  "hints": [],
+  "score": 100,
+  "type": "DynamicAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/e9fc7797b44fc043a6a2d662fd2a543d56d940d64a64378c262355c6ae3da977/handout.zip",
+    "fileSize": 2216465
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Crypto",
+  "_solved": 104
+}

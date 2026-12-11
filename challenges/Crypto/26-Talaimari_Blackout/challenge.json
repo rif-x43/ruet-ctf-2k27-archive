@@ -1,0 +1,19 @@
+{
+  "id": 26,
+  "title": "Talaimari Blackout",
+  "content": "# Talaimari Blackout\n\nMinutes before **RUET CSE Fest 2027**, a Doomsday grid surge plunged Talaimari into darkness.\n\nThe CSE Building switched to its emergency **mango-biofuel backup dynamo**, but Senior Lab TA Fahim Bhai had already locked the control room and headed to Kazla Gate for singara and malai cha.\n\nOn the dark lab bench, you found only two things:\n\n- His stained notebook — `lab304_notebook.jpg`\n- A 12-second recording of the struggling generator — `generator_hum.wav`\n\nWith the entire competition at stake, it's now your responsibility to restore lab power, calibrate the telemetry, synchronize the dynamo, and bring the **RUET CSE Fest 2027 scoreboard** back online.\n\n*\"Residual zero does not mean you found the truth.\"*\n\n---\n\n**Challenge Instructions**\n\nDownload `talaimari-blackout.zip` and start your challenge container. GZCTF will provide the instance address.\n\nRestarting the container resets your progress, but your flag remains unchanged.\n\n---\n\n**Category:** Crypto + Reverse\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:**  `IRON_MAN`",
+  "category": "Crypto",
+  "hints": [],
+  "score": 474,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/fb417dbd8c3ca11f1c423e5d26f0e83702804498d8a08689758ae5301df7c947/talaimari-blackout.zip",
+    "fileSize": 731595
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Crypto",
+  "_solved": 2
+}

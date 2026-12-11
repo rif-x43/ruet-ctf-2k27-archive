@@ -1,0 +1,19 @@
+{
+  "id": 108,
+  "title": "Old School Onion",
+  "content": "**Warmup II**\n\nSome secrets are not hidden once. They are wrapped, and wrapped again — just like the good old days.\n\nA short message was sealed inside a stack of classic encodings and ciphers, one tucked inside the next.\n\n**Peel the onion from the outside in.**\n\n---\n\n**Ciphertext**\n\n```\nH@@u*-%A,r0k_qF'/andC`WUp%39R9GV=1t)J'!j%;c>.&S5H21*7hZ)u\n```\n\n---\n\nEvery layer is an old-school standard — an outer ASCII shell, a bitwise mask against the host's own four letters, and classic rotations near the core.\n\n*\"Peel one layer at a time — it gets clearer near the core.\"*\n\n---\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:**  `IRON_MAN`",
+  "category": "Crypto",
+  "hints": [],
+  "score": 50,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 3,
+  "deadline": null,
+  "_category": "Crypto",
+  "_solved": 158
+}

@@ -1,0 +1,19 @@
+{
+  "id": 19,
+  "title": "Latveria Treasury",
+  "content": "Anomalous multiversal liquidity drain detected on a captured Latverian\nSovereign Treasury node. Orbital recovery salvaged the\nstripped execution daemon and initial state container.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** `LOKI`",
+  "category": "Pwn",
+  "hints": [],
+  "score": 474,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/05abd962092a522235fa8678b5309d0227debc7eedcf931ee6f548149aa794a8/attachments.zip",
+    "fileSize": 334437
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Pwn",
+  "_solved": 2
+}

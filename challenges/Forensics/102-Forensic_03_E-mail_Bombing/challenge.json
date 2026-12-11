@@ -1,0 +1,19 @@
+{
+  "id": 102,
+  "title": "Forensic 03: E-mail Bombing",
+  "content": "A user reported receiving an unusually large number of emails within a short period. The incident raised suspicions of an email bombing attack intended to overwhelm and harass the recipient.\n\nCan you investigate?\n\n**Flag Format:** `RUETCTF{something_secret}`\n\n**Author:** AVENGERS",
+  "category": "Forensics",
+  "hints": [],
+  "score": 105,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Forensics",
+  "_solved": 44
+}

@@ -1,0 +1,19 @@
+{
+  "id": 29,
+  "title": "Devil Doom",
+  "content": "A rogue combat simulation recovered from Castle Doom's neural vault challenges Avengers trainees to breach five\nLatverian Defense Sectors.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** `LOKI`",
+  "category": "Reverse",
+  "hints": [],
+  "score": 180,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/acf5fdaa3010e4c976ad37d5953ae6cebccf6a294a14a06dbf75bba8f0e9ccc0/attachments.zip",
+    "fileSize": 137749
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Reverse",
+  "_solved": 25
+}

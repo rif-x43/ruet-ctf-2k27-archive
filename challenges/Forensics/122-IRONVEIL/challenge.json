@@ -1,0 +1,19 @@
+{
+  "id": 122,
+  "title": "IRONVEIL",
+  "content": "Corporate network traffic. One unanswered question. The incident was marked closed. The investigation ended, but the full picture remains uncertain. This packet capture is the only surviving record of that period. Every packet tells a story. Not every story is obvious. The evidence is there. What happened is yours to uncover.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** NICK_FURY",
+  "category": "Forensics",
+  "hints": [],
+  "score": 319,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/52ca4f85d94cdd54098a3ecbd1a3a6a762f0316edf4da1e658df6b2b84d247dc/ironveil.pcap",
+    "fileSize": 332981136
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Forensics",
+  "_solved": 10
+}

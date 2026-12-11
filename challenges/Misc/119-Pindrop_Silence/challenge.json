@@ -1,0 +1,19 @@
+{
+  "id": 119,
+  "title": "Pindrop Silence",
+  "content": "Silence can speak when the Secret is Default. \n\nAlso, somewhere else to a Dead End another Key is lost. \n\nIf you fall for the current trap, then you are done for.\n\n**Flag Format:** `RUETCTF{final_ans}`\n\n**Author:** THOR",
+  "category": "Misc",
+  "hints": [],
+  "score": 62,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/5031817bcc8a9c5523927ab16a83700847f7704aefdeeb0dc141d3186ab33a92/challenge.jpg",
+    "fileSize": 236833
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Misc",
+  "_solved": 28
+}

@@ -1,0 +1,19 @@
+{
+  "id": 64,
+  "title": "AXIOM I: The Fractured Reality",
+  "content": "Before the collapse, Stark believed that eight fundamental principles were enough to reconstruct anything that had been lost.\n\n**Doom disagreed.**\n\nWhen Project AXIOM was intercepted, its records began to contradict one another. The machines remained unchanged, yet their documented histories told different stories.\n\nStark's final transmission never reached its intended recipient.\n\nAmong the surviving records was a handwritten note:\n\n*\"Truth does not become obsolete simply because something newer has taken its place.\"*\n\nThe records were separated. Their meaning was not.\n\n**Eight principles remain. The ninth was never written.**\n\n---\n\n**Category :** Cryptosint \n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:**  `IRON_MAN`",
+  "category": "Crypto",
+  "hints": [],
+  "score": 247,
+  "type": "DynamicAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/12da75a6a0d2265a5547618492c44661155ff7be9700f5a0877bbad4fc75d1c6/multiverse_of_doomness.zip",
+    "fileSize": 1916356
+  },
+  "limit": 0,
+  "deadline": null,
+  "_category": "Crypto",
+  "_solved": 16
+}

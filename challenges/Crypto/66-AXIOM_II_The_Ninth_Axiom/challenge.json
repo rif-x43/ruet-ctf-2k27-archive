@@ -1,0 +1,19 @@
+{
+  "id": 66,
+  "title": "AXIOM II: The Ninth Axiom",
+  "content": "Closing the first fracture did not silence the archive.\n\nBeyond the boundary of **AXIOM I: The Fractured Reality**, `AX-E16` left behind one final sealed record — and a trail that only makes sense if you haven't forgotten where the earlier chapters began.\n\n*\"Information is not its representation. What appears lost in one form may survive in the relationships between others.\"*\n\n**Continue from what `AX-E16` released, together with your attached vault.**\n\n---\n**Category :** Cryptosint \n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:**  `IRON_MAN`",
+  "category": "Crypto",
+  "hints": [],
+  "score": 500,
+  "type": "DynamicAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/fb2508287fd7c832a7d20349ea219d7295380f0a8e0a7ddf21b0e9f499e10e35/ninth_vault.zip",
+    "fileSize": 607
+  },
+  "limit": 0,
+  "deadline": null,
+  "_category": "Crypto",
+  "_solved": 0
+}

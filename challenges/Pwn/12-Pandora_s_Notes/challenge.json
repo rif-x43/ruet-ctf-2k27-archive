@@ -1,0 +1,19 @@
+{
+  "id": 12,
+  "title": "Pandora's Notes",
+  "content": "You've recovered a secure note vault from an insider — seal a memory, whisper into one, peek inside, release it. It swears your memories can be sealed away forever, but the seal is broken, and some boxes are better left closed. Built on glibc 2.35 with every mitigation turned on. Open the box, and the flag is yours.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** DOCTOR_STRANGE",
+  "category": "Pwn",
+  "hints": [],
+  "score": 150,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/22a4b69a51c8ecb3447c5377da7638ad98863645452904f87f16442616197e3f/public.zip",
+    "fileSize": 1071233
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Pwn",
+  "_solved": 32
+}

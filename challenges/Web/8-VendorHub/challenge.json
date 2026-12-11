@@ -1,0 +1,19 @@
+{
+  "id": 8,
+  "title": "VendorHub",
+  "content": "VendorHub is a busy marketplace where sellers list their products and show them off. There is also a option of AI product review point it at one of your listings and it spins up a polished PDF write-up, complete with a preview pulled from any link you attach. Sign up, list a few products, take the reviewer for a spin, and see what a lowly seller account can really get its hands on. The good stuff here isn't lying around in plain sight.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** DOCTOR_STRANGE",
+  "category": "Web",
+  "hints": [],
+  "score": 500,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Web",
+  "_solved": 0
+}

@@ -1,0 +1,19 @@
+{
+  "id": 79,
+  "title": "Silent Handshake",
+  "content": "Our SOC pulled a single packet capture off a compromised segment inside the nexora.internal network. Most of the traffic is just encrypted noise like a modern session. But something there was not correct. So, Reconstruct the handshake, read the conversation nobody meant for you to see, and then make their tool talk.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** DOCTOR_STRANGE",
+  "category": "Forensics",
+  "hints": [],
+  "score": 100,
+  "type": "DynamicAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/65cb548df191d52db21279f4edefff7f2902ad64f2d57d3f6195b1438282bd21/silent_handshake.pcap",
+    "fileSize": 332945
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Forensics",
+  "_solved": 93
+}

@@ -1,0 +1,19 @@
+{
+  "id": 16,
+  "title": "Hall of Echoes",
+  "content": "The Hall of Echoes answers only what you leave behind. It grants you the barest whisper of room — just enough to turn around once — and a quiet space to lay your words down in advance. One backward glance is all the hall will give you, so be sure it lands somewhere worth returning to.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** DOCTOR_STRANGE",
+  "category": "Pwn",
+  "hints": [],
+  "score": 154,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/dfded8fd4333c9d9e60eb3c9d50ef64a1d976fdc8d12c8c13c4cee6e83e26ff9/public.zip",
+    "fileSize": 1070785
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Pwn",
+  "_solved": 31
+}

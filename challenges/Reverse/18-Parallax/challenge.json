@@ -1,0 +1,19 @@
+{
+  "id": 18,
+  "title": "Parallax",
+  "content": "Battleworld Convergence detected on Latverian Anchor Node 828.\nOrbital intercept recovered Doom's Parallax Ledger gatekeeper daemon.\n\nReclaim the Earth-616 Sovereign Anchor token: \n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** `LOKI`\n",
+  "category": "Reverse",
+  "hints": [],
+  "score": 500,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/b0479d0298cafaf22e22ce36d07017898069ff1ad5cbe49c9ffdc0ed1ed7e465/parallaxd.zip",
+    "fileSize": 1937790
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Reverse",
+  "_solved": 1
+}

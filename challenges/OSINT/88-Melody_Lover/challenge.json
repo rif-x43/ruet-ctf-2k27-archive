@@ -1,0 +1,19 @@
+{
+  "id": 88,
+  "title": "Melody Lover",
+  "content": "An elusive operative has gone dark, leaving behind a trail of scattered drops across the web. Intelligence intercepted a single fragment from their last known transmission: **6NiecdKt**\n\nFollow the breadcrumbs, cut through the noise, and track down the real agent playing hide-and-seek before the trail goes cold.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** CAPTAIN_AMERICA",
+  "category": "OSINT",
+  "hints": [],
+  "score": 161,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 6,
+  "deadline": null,
+  "_category": "OSINT",
+  "_solved": 29
+}

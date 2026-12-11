@@ -1,0 +1,19 @@
+{
+  "id": 109,
+  "title": "Forensic 06: Persistence",
+  "content": "After gaining initial access to the workstation, the attacker appears to have established a persistence mechanism to maintain access to the compromised system.\n\nYour task is to examine the forensic artefacts, identify the file used to maintain persistence and determine the IP and PORT used by the attacker's persistent access.\n\n**Flag Format:** `RUETCTF{full\\path\\to\\filename.ext_IP_PORT}`\n\n**Author:** AVENGERS",
+  "category": "Forensics",
+  "hints": [],
+  "score": 112,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Forensics",
+  "_solved": 36
+}

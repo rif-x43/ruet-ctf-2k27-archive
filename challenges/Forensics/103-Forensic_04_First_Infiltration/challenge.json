@@ -1,0 +1,19 @@
+{
+  "id": 103,
+  "title": "Forensic 04: First Infiltration",
+  "content": "A security incident was reported after an attacker gained unauthorised access to the workstation.\n\nYour task is to identify the compromised user account and trace the file responsible for granting the attacker initial access to the system.\n\n**Flag Format:** `RUETCTF{username_full\\path\\to\\filename.ext}`\n\n**Author:** AVENGERS",
+  "category": "Forensics",
+  "hints": [],
+  "score": 108,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Forensics",
+  "_solved": 40
+}

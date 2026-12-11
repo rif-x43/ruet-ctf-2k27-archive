@@ -1,0 +1,19 @@
+{
+  "id": 25,
+  "title": "RUET OS",
+  "content": "Freestanding x86-64 UEFI OS (no Linux, no libc). Boot the image, recover the three Padma shards, and redeem your flag from your instance beacon.\n\nStart your instance for the beacon URL, download the attachment, and run `./run.sh` (Windows: `run.bat`). Inside the OS, run `help` or `apps`.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** HULK\n",
+  "category": "Misc",
+  "hints": [],
+  "score": 334,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/4876bc654a68222d299c874440383d2574ab28250e2dce224bf5a7dc92609ec7/ruet-os-client.zip",
+    "fileSize": 161485
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Misc",
+  "_solved": 9
+}

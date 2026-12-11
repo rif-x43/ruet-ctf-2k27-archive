@@ -1,0 +1,19 @@
+{
+  "id": 17,
+  "title": "Doomsday Ledger",
+  "content": "Following the incursion cascade, F.R.I.D.A.Y. salvaged a Latverian ledger daemon and an encrypted shard manifest from Castle Doom's Sector 04 relay before communications collapsed.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** `LOKI`",
+  "category": "Pwn",
+  "hints": [],
+  "score": 386,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/1b2402c1cb789bf8716eea481646f828d3b76c2a7ba8615b2a9338e1789853e6/attachments.zip",
+    "fileSize": 30326
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Pwn",
+  "_solved": 6
+}

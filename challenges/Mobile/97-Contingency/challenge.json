@@ -1,0 +1,19 @@
+{
+  "id": 97,
+  "title": "Contingency",
+  "content": "Following an incursion event across multiple realities, Doctor Doom has initiated\nthe Doomsday protocol, seizing strategic Stark Industries assets across Earth-616.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** `LOKI`",
+  "category": "Mobile",
+  "hints": [],
+  "score": 228,
+  "type": "DynamicAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/fcfdff5eeee92f6a694b76a585c52a75239a616a9bf9f356843cebdcbe40edf1/attachment",
+    "fileSize": 87305
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Mobile",
+  "_solved": 18
+}

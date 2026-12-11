@@ -1,0 +1,19 @@
+{
+  "id": 27,
+  "title": "Rookfall: Before the End",
+  "content": "*The Doomsday Gambit — Episode I*\n\nThe city lost contact with every outpost except the last tower.\n\nIts keeper sent one dispatch before the control room went dark. The route crossed the same desks the keeper had trusted for years. The tower directory and the unclaimed dispatch are all that the recovery team brought back.\n\n**The city is already gone. The record may still reach us.**\n\n---\n\nStart your instance and open its address in a browser or with `curl`.\n\nThe instance is yours alone. Restarting it re-keys every file and resets your progress, but your flag remains unchanged.\n\n---\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:**  `IRON_MAN`",
+  "category": "Crypto",
+  "hints": [],
+  "score": 113,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Crypto",
+  "_solved": 52
+}

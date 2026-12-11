@@ -1,0 +1,19 @@
+{
+  "id": 65,
+  "title": "Road2Shell",
+  "content": "A frozen scene is all you see,\n\nBut answers lie where eyes won’t be.\n\nPeer past the frame to find the ring,\n\nAnd dial the prize the digits bring.\n\n\nFlag Format: RUETCTF{...}\n(e.g., RUETCTF{+88012345678})\n\n**Author:** `LOKI`",
+  "category": "OSINT",
+  "hints": [],
+  "score": 154,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/39161dce16a8f76bc6211f0ec99d2d96c0479d0eaaf55a3ed45d6fecce4cd3b6/Road2Shell.jpg",
+    "fileSize": 269380
+  },
+  "limit": 10,
+  "deadline": null,
+  "_category": "OSINT",
+  "_solved": 31
+}

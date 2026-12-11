@@ -1,0 +1,19 @@
+{
+  "id": 23,
+  "title": "GeoGuessr III",
+  "content": "Just find the location bro!\n\n**⚠️ Attention** \\\nIf the page shows the error *\"This page needs a secure context (HTTPS or localhost) to run.\"*, open the instance using this link format instead: \\\n`https://p<PORT>.ctfruetcsefest2k27.site/` \\\nReplace `<PORT>` with the port number from your instance URL. \\\n**Example:** if your instance is `chal.ctfruetcsefest2k27.site:12345`, use: \\\n`https://p12345.ctfruetcsefest2k27.site/`\n\n**Author:** ANT_MAN",
+  "category": "OSINT",
+  "hints": [],
+  "score": 386,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "OSINT",
+  "_solved": 6
+}

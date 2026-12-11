@@ -1,0 +1,19 @@
+{
+  "id": 1,
+  "title": "Aegis",
+  "content": "AEGIS CONSOLE is an internal infrastructure control panel, and the ops team sleeps well at night. Every privileged route lives behind admin area, access is for authenticated operators only, and they have posted protection at the edge to keep unwanted traffic away from the console. The door is locked, the guards are on duty, and as far as the team is concerned that is the end of the story. Find out whether they are right.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** DOCTOR_STRANGE",
+  "category": "Web",
+  "hints": [],
+  "score": 108,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Web",
+  "_solved": 58
+}

@@ -1,0 +1,19 @@
+{
+  "id": 114,
+  "title": "Forensic 07: Unknown Download",
+  "content": "During the investigation, evidence of a file download from a suspicious URL was discovered on the compromised workstation.\n\nYour task is to examine the available forensic artefacts, trace the download source and identify the downloaded file along with its original URL and full file path on the system.\n\n**Flag Format:** `RUETCTF{url_full\\file\\path\\filename.ext}`\n\n**Author:** AVENGERS",
+  "category": "Forensics",
+  "hints": [],
+  "score": 144,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 8,
+  "deadline": null,
+  "_category": "Forensics",
+  "_solved": 23
+}

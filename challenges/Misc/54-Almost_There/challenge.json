@@ -1,0 +1,19 @@
+{
+  "id": 54,
+  "title": "Almost There",
+  "content": "You know the feeling, when you are so close, maybe only 1 step left to reach the goal, but for some reason you can't reach it.\nIt's time to feel that again.\n\\\n\\\nThe flag is split into 4 parts. Each part of the challenge will reveal one of them.\nFind all of them to craft the final flag.\n\n**Flag format: RUETCTF{something_here}** \\\nNote: All flag parts have something like \"flag_part_1=\" before it\n\n**Author:** ANT_MAN\n\\\n\\\nChallenge file: (Download any one, all are same) \\\n[Mirror 1] https://drive.google.com/file/d/12fcztBZrrFTb5zj0nXJcnSN_getorMk7/view?usp=sharing \\\n[Mirror 2] https://drive.google.com/file/d/18GAkZPMkmVmjjppFlVmvXnrT_Ck3E5gy/view?usp=sharing \\\n[Mirror 3] https://drive.google.com/file/d/1G-kdenOmqfnGEhdRyjE-WtIAlIXOV3yL/view?usp=sharing \\\n[Mirror 4] https://drive.google.com/file/d/1amZrUsgQJLeElC5XJWhiXPeK4ARHuKVi/view?usp=sharing \n",
+  "category": "Misc",
+  "hints": [],
+  "score": 127,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": null,
+    "fileSize": null
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Misc",
+  "_solved": 41
+}

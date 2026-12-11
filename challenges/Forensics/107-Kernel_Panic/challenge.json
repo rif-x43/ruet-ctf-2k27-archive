@@ -1,0 +1,19 @@
+{
+  "id": 107,
+  "title": "Kernel Panic!!!",
+  "content": "An implant on one of our workstations sent data to an attacker's Linux drop server. Our IDS logged the session and marked it as harmless telemetry.\n\nThe capture comes from the workstation's egress tap, several hops away from the drop server. Find out what the server actually received.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** CAPTAIN_AMERICA",
+  "category": "Forensics",
+  "hints": [],
+  "score": 148,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/f42aa1da42b707887ff941336eb138cdbebb175eca36c70e7c3c97601be475f3/exfil_tap.pcap",
+    "fileSize": 3924643
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Forensics",
+  "_solved": 22
+}

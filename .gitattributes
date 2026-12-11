@@ -1,0 +1,5 @@
+# Our own text files: LF everywhere
+* text=auto eol=lf
+
+# Challenge handouts: never touch their bytes
+challenges/*/*/files/** -text

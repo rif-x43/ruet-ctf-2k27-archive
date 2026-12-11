@@ -1,0 +1,19 @@
+{
+  "id": 85,
+  "title": "INKBLOT LOGIC",
+  "content": "Logic xor Logic\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** STAR_LORD",
+  "category": "Hardware",
+  "hints": [],
+  "score": 100,
+  "type": "StaticAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/bec516842bd770785c462318336670c508cc5a9ab0e4d290b83892d8b41bbeb4/inkblot_logic_v1.zip",
+    "fileSize": 9302647
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Hardware",
+  "_solved": 114
+}

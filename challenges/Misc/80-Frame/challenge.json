@@ -1,0 +1,19 @@
+{
+  "id": 80,
+  "title": "Frame",
+  "content": "I sliced a secret and shook the box — the order is gone, and each frame become messy. But nothing is ever truly lost: each frame still remembers when it started. Reassemble the reel. Read what it was always trying to say.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** DOCTOR_STRANGE",
+  "category": "Misc",
+  "hints": [],
+  "score": 109,
+  "type": "DynamicAttachment",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/f88f5a5743ff439d6290dbff72d7731bdba6aac6cb0b3b0857cbb5f4f2046e84/chall.mkv",
+    "fileSize": 4197863
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Misc",
+  "_solved": 57
+}

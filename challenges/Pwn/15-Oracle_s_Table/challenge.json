@@ -1,0 +1,19 @@
+{
+  "id": 15,
+  "title": "Oracle's Table",
+  "content": "The Oracle's Table will resolve any name you bring before it — and tell you nothing of what it knows. Petition it all you like; not one secret ever crosses its lips. There is no leak here, no slip of the tongue to catch. If you want anything out of this place, you will have to make the Oracle do your bidding without ever letting it speak.\n\n**Flag Format:** `RUETCTF{...}`\n\n**Author:** DOCTOR_STRANGE",
+  "category": "Pwn",
+  "hints": [],
+  "score": 175,
+  "type": "DynamicContainer",
+  "context": {
+    "closeTime": null,
+    "instanceEntry": null,
+    "url": "/assets/74deecb137f5ad317bcb6393f42fb231bb4b6b39b17b45dbb8107fc84cc288c7/public.zip",
+    "fileSize": 1070819
+  },
+  "limit": 5,
+  "deadline": null,
+  "_category": "Pwn",
+  "_solved": 26
+}
