@@ -85,7 +85,6 @@ main{padding:28px clamp(16px,3vw,44px) 72px;max-width:1340px;width:100%}
 .chip{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);display:inline-flex;align-items:center;gap:8px;font-size:13px;text-decoration:none}
 .chip:hover{color:var(--ink)}
 .chip[aria-pressed=true]{background:color-mix(in srgb,var(--c) 16%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--c) 60%,transparent)}
-.chip .d{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .chip .n{font:12px var(--mono);opacity:.7}
 .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:3px}
@@ -370,7 +369,7 @@ function filtered(cat) {
 function renderMain() {
   const all = S.cat === 'All', list = all ? CH : CH.filter(c => c.category === S.cat), st = stats(list);
   const g = D.game || {};
-  const chips = ['All', ...cats].map(c => `<a class="chip" ${tint(c)} href="${c === 'All' ? '#/' : '#/cat/' + encodeURIComponent(c)}" aria-pressed="${S.cat === c}"><span class="d"></span>${esc(c)}<span class="n">${c === 'All' ? CH.length : CH.filter(x => x.category === c).length}</span></a>`).join('');
+  const chips = ['All', ...cats].map(c => `<a class="chip" ${tint(c)} href="${c === 'All' ? '#/' : '#/cat/' + encodeURIComponent(c)}" aria-pressed="${S.cat === c}">${esc(c)}<span class="n">${c === 'All' ? CH.length : CH.filter(x => x.category === c).length}</span></a>`).join('');
   const groups = (all ? cats : [S.cat]).map(cat => {
     const l = filtered(cat); if (!l.length) return '';
     const cs = stats(CH.filter(c => c.category === cat));
