@@ -43,7 +43,8 @@ aside::-webkit-scrollbar-track{background:transparent}
 .nav a>span:not(.ic){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand .mk{width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 12px var(--mono)}
 .brand small{display:block;color:var(--mute);font-weight:400;font-size:12px}
-.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 10px;height:44px;margin-bottom:8px;color:var(--faint)}
+.search{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px 0 10px;height:48px;margin-bottom:8px;color:var(--faint)}
+.search .si{flex:none;width:28px;height:28px;display:grid;place-items:center}
 .search input{flex:1;width:100%;background:none;border:0;outline:0;font-size:15px;height:100%;color:var(--ink);text-overflow:ellipsis}
 .search kbd{flex:none}
 .search input::placeholder{color:var(--faint)}
@@ -214,7 +215,7 @@ a.dl:hover{border-color:var(--line2)}
   <aside id="side">
     <div class="brand-row"><a class="brand" href="#/" title="RUET CTF 2K27"><span class="mk">RC</span><span>RUET CTF 2K27<small>Challenge archive</small></span></a>
     <button class="side-btn" id="side-toggle" aria-label="Collapse sidebar" title="Collapse sidebar ( [ )"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
-    <label class="search" title="Search ( / )"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search…" autocomplete="off" aria-label="Search challenges"><kbd>/</kbd></label>
+    <label class="search" title="Search ( / )"><span class="si"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input id="q" type="search" placeholder="Search…" autocomplete="off" aria-label="Search challenges"><kbd>/</kbd></label>
     <nav class="nav" id="nav"></nav>
     <div class="side-foot" id="foot"></div>
   </aside>
