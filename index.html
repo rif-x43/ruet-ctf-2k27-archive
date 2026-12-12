@@ -69,15 +69,18 @@ kbd{font:500 11px var(--mono);color:var(--mute);border:1px solid var(--line2);bo
 .nav a[aria-current=page]::after{opacity:1;transform:none}
 .nav .n{font:12px var(--mono);color:var(--faint)}
 .nav .bar-t{grid-column:2/4;height:3px}
-.side-foot{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:8px}
-.credit{font-size:12px;line-height:1.5;color:var(--faint);padding:2px 4px 0}
-.credit a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line2)}
-.credit a:hover{color:var(--ink)}
-.prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.prog .l{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
-.prog .v{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:2px 0 8px}
-.prog .v small{font-size:13px;color:var(--mute);font-weight:400}
-.prog .sub{font-size:12px;color:var(--faint);margin-top:8px}
+.side-foot{margin-top:auto;padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px}
+.prog .l{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--faint);margin-bottom:10px}
+.prog .l b{font:600 13px var(--mono);color:var(--ink)}
+.prog .bar-t{height:4px}
+.prog .sub{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin-top:10px}
+.prog .sub b{color:var(--ink);font-weight:500}
+.credit{display:flex;flex-direction:column;gap:1px;margin-top:4px;padding:14px 8px 2px;border-top:1px solid var(--line);font-size:12px;line-height:1.55;color:var(--mute)}
+.credit .cl{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+.credit .cx{display:flex;gap:16px;margin-top:10px}
+.credit .cx a{color:var(--faint);text-decoration:none;transition:color .2s}
+.credit .cx a:hover{color:var(--ink)}
 .tools{display:flex;gap:6px}
 .tb{height:40px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;font-size:13px;color:var(--mute);text-decoration:none}
 .tb:hover{color:var(--ink);border-color:var(--line2)}
@@ -85,22 +88,20 @@ kbd{font:500 11px var(--mono);color:var(--mute);border:1px solid var(--line2);bo
 .tb.grow{flex:1}
 .tb.danger{color:var(--acc-ink);border-color:var(--acc-line)}
 
-main{padding:28px clamp(16px,3vw,44px) 72px;max-width:1340px;width:100%}
+main{padding:28px clamp(16px,3vw,44px) 72px;width:100%}
 .top{display:flex;align-items:flex-start;gap:12px;margin-bottom:22px}
 .top h1{font:750 clamp(26px,2.8vw,36px)/1.05 var(--disp);font-optical-sizing:none;font-variation-settings:"opsz" 14;letter-spacing:-.02em;margin:0}
 .top p{margin:6px 0 0;color:var(--mute);font-size:14px}
 .top .bar-t{margin-top:14px;max-width:420px}
 .menu{display:none}
-.top-r{flex:none;display:flex;align-items:flex-start;gap:10px;margin-left:auto}
-.score{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:1px}
-.score .sl{font-size:12px;color:var(--faint)}
-.score>b{font:750 30px/1.05 var(--disp);font-optical-sizing:none;font-variation-settings:"opsz" 14;letter-spacing:-.02em}
+.top-r{flex:none;margin-left:auto;padding-left:16px}
+.score{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.score>b{font:750 clamp(26px,2.8vw,36px)/1.05 var(--disp);font-optical-sizing:none;font-variation-settings:"opsz" 14;letter-spacing:-.02em}
 .score>b small{font:500 13px Geist,system-ui,sans-serif;color:var(--mute);letter-spacing:0}
-.score .rk{margin-top:6px;font-size:13px;color:var(--mute);cursor:help}
-.score .rk b{color:var(--acc-ink);font-weight:600}
-.score .rk i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--faint)}
-.score .rr{display:block;font-size:11px;color:var(--faint)}
-@media (max-width:620px){.top{flex-wrap:wrap}.top-r{width:100%;justify-content:space-between;flex-direction:row-reverse;margin-top:4px}.score{align-items:flex-start;text-align:left}}
+.score .rk{margin-top:8px;font-size:13px;color:var(--mute);cursor:help}
+.score .rk b{color:var(--acc-ink);font-weight:600;margin-left:2px}
+.score .rr{font-size:12px;color:var(--faint);margin-top:1px}
+@media (max-width:620px){.top{flex-wrap:wrap}.top-r{width:100%;padding-left:0;margin-top:2px}.score{align-items:flex-start;text-align:left}}
 
 /* filters */
 .fbar{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:6px}
@@ -238,7 +239,6 @@ a.dl:hover{border-color:var(--line2)}
   body.collapsed :is(aside:not(:hover,:focus-within),aside[data-nopeek]) .nav a::before,body.collapsed :is(aside:not(:hover,:focus-within),aside[data-nopeek]) .nav a::after{opacity:0}
   body.collapsed :is(aside:not(:hover,:focus-within),aside[data-nopeek]) .nav a[aria-current=page] .ic{background:color-mix(in srgb,var(--c) 26%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
 }
-@media (max-height:820px){.prog .sub{display:none}.prog .v{font-size:18px;margin:0 0 8px}}
 @media (max-width:860px){
   .side-btn{display:none}
   .app{grid-template-columns:minmax(0,1fr)}
@@ -347,11 +347,15 @@ const applySide = () => {
 const toggleSide = () => {
   prefs.side = prefs.side === 'collapsed' ? 'open' : 'collapsed'; store.set('ctf-ui', prefs);
   const a = document.getElementById('side');
-  if (prefs.side === 'collapsed') { a.dataset.nopeek = ''; if (document.activeElement && a.contains(document.activeElement)) document.activeElement.blur(); }
+  if (prefs.side === 'collapsed') { a.dataset.nopeek = ''; a.scrollTo({ top: 0, behavior: 'smooth' });if (document.activeElement && a.contains(document.activeElement)) document.activeElement.blur(); }
   applySide();
 };
 applySide();
-document.getElementById('side').addEventListener('mouseleave', e => delete e.currentTarget.dataset.nopeek);
+// leaving the peeked-open panel: fold it back from the top, wherever it was scrolled to
+document.getElementById('side').addEventListener('mouseleave', e => {
+  const a = e.currentTarget; delete a.dataset.nopeek;
+  if (document.body.classList.contains('collapsed') && a.scrollTop) a.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+});
 const S = { cat: 'All', view: 'list', q: '', tab: 'challenge', open: null };
 let flags = store.get('ctf-flags', {});              // { id: flag you submitted }
 const verdict = new Map();                            // id -> true/false once checked against the answer key
@@ -368,15 +372,16 @@ function renderSide() {
   };
   $('#nav').innerHTML = `<div class="nav-h">Categories</div>` + ['All', ...cats].map(link).join('');
   const st = stats(CH), dark = document.documentElement.dataset.theme === 'dark';
-  $('#foot').innerHTML = `<div class="prog"><div class="l"><span>Your progress</span><span>${st.pct}%</span></div>
-      <div class="v">${st.n}<small> / ${CH.length} solved</small></div>${bar(st.pct, 'Overall progress')}
-      <div class="sub">${num(st.pts)} of ${num(totalPts)} pts · saved in this browser</div></div>
+  $('#foot').innerHTML = `<div class="prog" title="${num(st.pts)} of ${num(totalPts)} pts · saved in this browser"><div class="l"><span>Your progress</span><b>${st.pct}%</b></div>
+      ${bar(st.pct, 'Overall progress')}
+      <div class="sub"><span><b>${st.n}</b> / ${CH.length} solved</span><span><b>${num(st.pts)}</b> pts</span></div></div>
     <div class="tools">
       <button class="tb sq" id="theme" aria-label="Switch to ${dark ? 'light' : 'dark'} theme" title="Switch to ${dark ? 'light' : 'dark'} theme">${ico(dark ? 'sun' : 'moon')}</button>
       ${repoUrl ? `<a class="tb grow" href="${esc(repoUrl)}" target="_blank" rel="noopener" title="Source on GitHub">${ico('github')}<span class="t">GitHub</span></a>` : ''}
       <button class="tb sq" id="reset" aria-label="Reset progress" title="Reset progress">${ico('reset')}</button>
     </div>
-    <p class="credit">Challenges by the RUET CSE Fest 2K27 CTF authors. Organised by the Dept. of CSE, RUET with RUET Cyber Security Club.${repoUrl ? ` <a href="${esc(repoUrl)}#credits" target="_blank" rel="noopener">Credits</a> ·` : ''} <a href="#/stats">Visitors</a></p>`;
+    <div class="credit"><span class="cl">Organised by</span><span>Dept. of CSE, RUET</span><span>RUET Cyber Security Club</span>
+      <div class="cx">${repoUrl ? `<a href="${esc(repoUrl)}#credits" target="_blank" rel="noopener">Credits</a>` : ''}<a href="#/stats">Visitors</a></div></div>`;
 }
 
 /* ---------- challenge list ---------- */
@@ -413,13 +418,11 @@ function probableRank(pts) {
   return { rank, best, worst, err: Math.max(rank - best, worst - rank), of: B.teams };
 }
 function topRight() {
-  const st = stats(CH), r = probableRank(st.pts), dark = document.documentElement.dataset.theme === 'dark';
-  const tip = r ? `If these solves had been made during the event, at the challenges' final values. Range #${r.best}–#${r.worst} of ${r.of} teams.` : '';
-  return `<div class="top-r">
-      <div class="score"><span class="sl">Total score</span><b>${num(st.pts)}<small> pts</small></b>
-        ${r && st.pts ? `<span class="rk" title="${esc(tip)}">Probable event ranking <b>#${r.rank}</b>${r.err ? ` <i>± ${r.err}</i>` : ''}<span class="rr">#${r.best}${r.worst !== r.best ? '–#' + r.worst : ''} of ${r.of} teams</span></span>` : r ? `<span class="rk">Solve a challenge to see your probable event ranking</span>` : ''}</div>
-      <button class="tb sq" data-theme-toggle aria-label="Switch to ${dark ? 'light' : 'dark'} theme" title="Switch to ${dark ? 'light' : 'dark'} theme">${ico(dark ? 'sun' : 'moon')}</button>
-    </div>`;
+  const st = stats(CH), r = probableRank(st.pts);
+  const tip = r ? `Where these solves would have placed during the event, at the challenges' final values: #${r.best}${r.worst !== r.best ? '–#' + r.worst : ''} allowing for the error margin.` : '';
+  return `<div class="top-r"><div class="score"><b>${num(st.pts)}<small> pts</small></b>
+      ${r && st.pts ? `<span class="rk" title="${esc(tip)}">Probable Event Ranking <b>#${r.rank}</b></span><span class="rr">out of ${r.of} teams</span>`
+        : r ? `<span class="rr">Solve a challenge to see your probable event ranking</span>` : ''}</div></div>`;
 }
 
 function filtered(cat) {
@@ -589,7 +592,7 @@ document.addEventListener('click', e => {
   const tab = t.closest('[data-tab]'); if (tab && !tab.disabled) { location.hash = '#/c/' + S.open + (tab.dataset.tab === 'writeup' ? '/writeup' : ''); return; }
   const sh = t.closest('[data-show]'); if (sh) { prefs.show = sh.dataset.show; store.set('ctf-ui', prefs); refresh(); return; }
   if (t.closest('.spoil')) { t.closest('.spoil').classList.add('shown'); return; }
-  if (t.closest('#theme,[data-theme-toggle]')) { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('ctf-theme', n); } catch (x) {} refresh(); return; }
+  if (t.closest('#theme')) { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('ctf-theme', n); } catch (x) {} refresh(); return; }
   if (t.closest('#reset')) {
     const b = t.closest('#reset');
     if (resetArmed) { clearTimeout(resetArmed); resetArmed = null; solved = {}; flags = {}; verdict.clear(); store.set('ctf-solved', solved); store.set('ctf-flags', flags); refresh(); return; }
