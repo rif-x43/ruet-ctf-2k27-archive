@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RUET CTF 2K27 archive</title>
+<title>Capture The Flag · RUET CSE FEST 2K27</title>
 <meta name="description" content="All 81 challenges from the RUET CSE Fest 2K27 CTF, with descriptions, hints, handouts and writeups, for practice.">
 <script>
 { let t = null; try { t = localStorage.getItem('ctf-theme'); } catch (e) {}
@@ -11,10 +11,10 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0a0b;--side:#0e0e10;--card:#141416;--card2:#1a1a1d;--line:#222226;--line2:#2e2e33;--ink:#ededef;--mute:#9a9aa3;--faint:#686871;--acc:#ff4fa3;--acc-ink:#ff6fb4;--acc-soft:rgba(255,79,163,.13);--acc-line:rgba(255,79,163,.32);--warn:#f5b84a;--warn-soft:rgba(245,184,74,.1);--shadow:0 10px 40px rgba(0,0,0,.5);--r:16px;--mono:"Geist Mono",ui-monospace,Consolas,monospace;--web:#4c9bff;--pwn:#ff6b61;--rev:#a78bfa;--cry:#facc15;--for:#22d3ee;--osi:#4ade80;--misc:#fb923c;--hw:#a5b4cc;--mob:#2dd4bf}
-:root[data-theme=light]{color-scheme:light;--bg:#f5f5f6;--side:#fbfbfc;--card:#fff;--card2:#f4f4f6;--line:#e7e7ea;--line2:#d9d9de;--ink:#111114;--mute:#5f5f68;--faint:#8c8c95;--acc:#e3237f;--acc-ink:#c4146b;--acc-soft:rgba(227,35,127,.08);--acc-line:rgba(227,35,127,.3);--warn:#a86a00;--warn-soft:rgba(214,145,20,.1);--shadow:0 10px 40px rgba(20,20,30,.12);--web:#1d6fe0;--pwn:#d93a32;--rev:#7051d8;--cry:#a37a00;--for:#0b8aa3;--osi:#1c8f47;--misc:#d25f14;--hw:#56657d;--mob:#0f8a7f}
+:root{color-scheme:dark;--bg:#0a0a0b;--side:#0e0e10;--card:#141416;--card2:#1a1a1d;--line:#222226;--line2:#2e2e33;--ink:#ededef;--mute:#9a9aa3;--faint:#686871;--acc:#ff4fa3;--acc-ink:#ff6fb4;--acc-soft:rgba(255,79,163,.13);--acc-line:rgba(255,79,163,.32);--warn:#f5b84a;--warn-soft:rgba(245,184,74,.1);--shadow:0 10px 40px rgba(0,0,0,.5);--peek:28px 0 64px -20px rgba(0,0,0,.75);--r:16px;--mono:"Geist Mono",ui-monospace,Consolas,monospace;--disp:"Bricolage Grotesque",Geist,system-ui,sans-serif;--ease:cubic-bezier(.32,.72,0,1);--web:#4c9bff;--pwn:#ff6b61;--rev:#a78bfa;--cry:#facc15;--for:#22d3ee;--osi:#4ade80;--misc:#fb923c;--hw:#a5b4cc;--mob:#2dd4bf}
+:root[data-theme=light]{color-scheme:light;--bg:#f5f5f6;--side:#fbfbfc;--card:#fff;--card2:#f4f4f6;--line:#e7e7ea;--line2:#d9d9de;--ink:#111114;--mute:#5f5f68;--faint:#8c8c95;--acc:#e3237f;--acc-ink:#c4146b;--acc-soft:rgba(227,35,127,.08);--acc-line:rgba(227,35,127,.3);--warn:#a86a00;--warn-soft:rgba(214,145,20,.1);--shadow:0 10px 40px rgba(20,20,30,.12);--peek:24px 0 56px -20px rgba(20,20,30,.22);--web:#1d6fe0;--pwn:#d93a32;--rev:#7051d8;--cry:#a37a00;--for:#0b8aa3;--osi:#1c8f47;--misc:#d25f14;--hw:#56657d;--mob:#0f8a7f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -36,15 +36,15 @@ aside::-webkit-scrollbar{width:6px}
 aside::-webkit-scrollbar-thumb{background:transparent;border-radius:6px}
 aside:hover::-webkit-scrollbar-thumb{background:var(--line2)}
 aside::-webkit-scrollbar-track{background:transparent}
-.brand-row{display:flex;align-items:center;gap:6px;padding:0 0 10px}
-.brand{display:flex;align-items:center;gap:10px;padding:4px 6px 4px 9px;font-weight:600;letter-spacing:-.01em;text-decoration:none;flex:1;white-space:nowrap}
-.side-btn{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid transparent;background:none;color:var(--mute);display:grid;place-items:center}
+.brand-row{display:flex;align-items:center;gap:6px;padding:2px 0 12px}
+.brand{display:flex;flex-direction:column;gap:3px;padding:2px 6px 2px 8px;text-decoration:none;flex:1;white-space:nowrap;font-family:var(--disp);font-optical-sizing:none;font-variation-settings:"opsz" 12}
+.brand .bt{font-size:18px;font-weight:750;line-height:1.05;letter-spacing:-.015em;color:var(--ink)}
+.brand .bs{font-size:11px;font-weight:600;line-height:1.1;letter-spacing:.09em;color:var(--mute)}
+.side-btn{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid transparent;background:none;color:var(--mute);display:grid;place-items:center;transition:color .2s,background .2s,border-color .2s}
 .side-btn:hover{color:var(--ink);background:var(--card);border-color:var(--line)}
 .nav a>span:not(.ic){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand .mk{width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 12px var(--mono)}
-.brand small{display:block;color:var(--mute);font-weight:400;font-size:12px}
-.search{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px 0 10px;height:48px;margin-bottom:8px;color:var(--faint)}
-.search .si{flex:none;width:28px;height:28px;display:grid;place-items:center}
+.search{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px 0 7px;height:48px;margin-bottom:8px;color:var(--faint);transition:background .25s,border-color .25s}
+.search .si{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;transition:background .25s,box-shadow .25s}
 .search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 .q-clear{flex:none;width:26px;height:26px;border-radius:8px;border:0;background:none;color:var(--faint);display:grid;place-items:center;padding:0}
 .q-clear:hover{color:var(--ink);background:var(--card2)}
@@ -57,11 +57,16 @@ aside::-webkit-scrollbar-track{background:transparent}
 kbd{font:500 11px var(--mono);color:var(--mute);border:1px solid var(--line2);border-radius:6px;padding:1px 6px}
 .nav-h{color:var(--faint);font-size:12px;padding:8px 12px 2px}
 .nav{display:flex;flex-direction:column;gap:3px}
-.nav a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:11px;row-gap:5px;padding:7px 14px 8px 10px;border-radius:12px;border:1px solid transparent;color:var(--mute);text-decoration:none;position:relative;transition:background .15s,border-color .15s}
+.nav a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:11px;row-gap:5px;padding:7px 14px 8px 7px;border-radius:12px;border:1px solid transparent;color:var(--mute);text-decoration:none;position:relative;transition:background .2s,border-color .2s,color .2s}
+.nav a .ic{transition:background .25s,box-shadow .25s}
 .nav a .ic{grid-row:1/3}
+.nav a{isolation:isolate}
+.nav a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:11px;background:linear-gradient(90deg,var(--card2) 45%,color-mix(in srgb,var(--c) 16%,var(--card2)));opacity:0;transition:opacity .25s}
+.nav a::after{content:"";position:absolute;right:-1px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--c);opacity:0;transform:scaleY(.4);transition:opacity .25s,transform .35s var(--ease)}
 .nav a:hover{color:var(--ink);background:var(--card);border-color:var(--line)}
-.nav a[aria-current=page]{color:var(--ink);background:linear-gradient(90deg,var(--card2) 45%,color-mix(in srgb,var(--c) 16%,var(--card2)));border-color:var(--line2)}
-.nav a[aria-current=page]::after{content:"";position:absolute;right:-1px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--c)}
+.nav a[aria-current=page]{color:var(--ink);border-color:var(--line2)}
+.nav a[aria-current=page]::before{opacity:1}
+.nav a[aria-current=page]::after{opacity:1;transform:none}
 .nav .n{font:12px var(--mono);color:var(--faint)}
 .nav .bar-t{grid-column:2/4;height:3px}
 .side-foot{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:8px}
@@ -82,7 +87,7 @@ kbd{font:500 11px var(--mono);color:var(--mute);border:1px solid var(--line2);bo
 
 main{padding:28px clamp(16px,3vw,44px) 72px;max-width:1340px;width:100%}
 .top{display:flex;align-items:flex-start;gap:12px;margin-bottom:22px}
-.top h1{font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-.025em;margin:0;line-height:1.1}
+.top h1{font:750 clamp(26px,2.8vw,36px)/1.05 var(--disp);font-optical-sizing:none;font-variation-settings:"opsz" 14;letter-spacing:-.02em;margin:0}
 .top p{margin:6px 0 0;color:var(--mute);font-size:14px}
 .top .bar-t{margin-top:14px;max-width:420px}
 .menu{display:none}
@@ -140,7 +145,7 @@ body.open .drawer{transform:none}
 .dh .k{color:var(--c);font-size:13px;font-weight:500;display:flex;gap:9px;align-items:center}
 .dh .sp{margin-left:auto}
 .db{overflow-y:auto;padding:22px 26px 56px;flex:1}
-.db h2{margin:0 0 12px;font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:600}
+.db h2{margin:0 0 12px;font:700 28px/1.12 var(--disp);font-optical-sizing:none;font-variation-settings:"opsz" 14;letter-spacing:-.015em}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13px;color:var(--mute)}
 .fact b{color:var(--ink);font-weight:500}
@@ -191,19 +196,28 @@ a.dl:hover{border-color:var(--line2)}
 .row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
 .wu-empty{border:1px dashed var(--line2);border-radius:14px;padding:28px;text-align:center;color:var(--mute)}
 
-/* collapsible sidebar (desktop): a rail of icons that peeks open on hover */
+/* collapsible sidebar (desktop): a rail of icons that peeks open on hover.
+   The panel's contents keep one fixed width and never change layout: the panel
+   only clips them, and labels fade, so nothing jumps while it opens or closes. */
 @media (min-width:861px){
-  .app{transition:grid-template-columns .2s ease}
-  aside{width:272px;overflow-x:hidden;z-index:25;transition:width .2s ease,box-shadow .2s}
+  .app{transition:grid-template-columns .4s var(--ease)}
+  aside{width:272px;overflow-x:hidden;z-index:25;transition:width .42s var(--ease),box-shadow .42s var(--ease)}
+  aside>*{flex:none;width:243px}
+  aside :is(.brand,.search input,.search kbd,.q-clear,.nav-h,.nav a>span:not(.ic),.nav .bar-t,.prog,.tools>:not(#theme),.credit){transition:opacity .3s var(--ease) .08s,transform .42s var(--ease) .04s}
+  .side-btn,#theme{transition:transform .42s var(--ease),color .2s,background .2s,border-color .2s}
   body.collapsed .app{grid-template-columns:72px minmax(0,1fr)}
-  body.collapsed aside{width:72px;padding-inline:12px}
-  body.collapsed aside:not([data-nopeek]):is(:hover,:focus-within){width:272px;padding-inline:14px;box-shadow:var(--shadow);transition-delay:.12s}
-  body.collapsed aside:not(:is(:hover,:focus-within)) :is(.brand>span:not(.mk),.side-btn,.search input,.search kbd,.nav-h,.nav a>span:not(.ic),.nav .bar-t,.prog,.tb .t,.credit,.q-clear){display:none}
-  body.collapsed aside[data-nopeek] :is(.brand>span:not(.mk),.side-btn,.search input,.search kbd,.nav-h,.nav a>span:not(.ic),.nav .bar-t,.prog,.tb .t,.credit,.q-clear){display:none}
-  body.collapsed aside:not(:is(:hover,:focus-within)) .nav a,body.collapsed aside[data-nopeek] .nav a{grid-template-columns:28px;justify-content:center;padding:10px 0}
-  body.collapsed aside:not(:is(:hover,:focus-within)) :is(.search,.brand),body.collapsed aside[data-nopeek] :is(.search,.brand){justify-content:center;padding-inline:0}
-  body.collapsed aside:not(:is(:hover,:focus-within)) .tools,body.collapsed aside[data-nopeek] .tools{flex-direction:column}
-  body.collapsed aside:not(:is(:hover,:focus-within)) .tb.grow,body.collapsed aside[data-nopeek] .tb.grow{flex:none;width:40px;padding:0}
+  body.collapsed aside{width:72px}
+  body.collapsed aside:not([data-nopeek]):is(:hover,:focus-within){width:272px;box-shadow:var(--peek);transition-delay:.09s}
+  /* the rail: collapsed, and not peeking */
+  body.collapsed :is(aside:not(:hover,:focus-within),aside[data-nopeek]){transition-delay:.12s}
+  body.collapsed :is(aside:not(:hover,:focus-within),aside[data-nopeek]) :is(.brand,.search input,.search kbd,.q-clear,.nav-h,.nav a>span:not(.ic),.nav .bar-t,.prog,.tools>:not(#theme),.credit){opacity:0;transform:translateX(-8px);pointer-events:none;transition:opacity .14s ease .1s,transform .3s var(--ease) .1s}
+  body.collapsed :is(aside:not(:hover,:focus-within),aside[data-nopeek]) .side-btn{transform:translateX(-203.5px)} /* to the rail's centre line */
+  body.collapsed :is(aside:not(:hover,:focus-within),aside[data-nopeek]) #theme{transform:translateX(1.5px)}
+  body.collapsed :is(aside:not(:hover,:focus-within),aside[data-nopeek]) .search{background:transparent;border-color:transparent}
+  body.collapsed :is(aside:not(:hover,:focus-within),aside[data-nopeek]) .search .si{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+  body.collapsed :is(aside:not(:hover,:focus-within),aside[data-nopeek]) .nav a{border-color:transparent}
+  body.collapsed :is(aside:not(:hover,:focus-within),aside[data-nopeek]) .nav a::before,body.collapsed :is(aside:not(:hover,:focus-within),aside[data-nopeek]) .nav a::after{opacity:0}
+  body.collapsed :is(aside:not(:hover,:focus-within),aside[data-nopeek]) .nav a[aria-current=page] .ic{background:color-mix(in srgb,var(--c) 26%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
 }
 @media (max-height:820px){.prog .sub{display:none}.prog .v{font-size:18px;margin:0 0 8px}}
 @media (max-width:860px){
@@ -221,7 +235,7 @@ a.dl:hover{border-color:var(--line2)}
 <body>
 <div class="app">
   <aside id="side">
-    <div class="brand-row"><a class="brand" href="#/" title="RUET CTF 2K27"><span class="mk">RC</span><span>RUET CTF 2K27<small>Challenge archive</small></span></a>
+    <div class="brand-row"><a class="brand" href="#/" title="Capture The Flag · RUET CSE FEST 2K27"><span class="bt">Capture The Flag</span><span class="bs">RUET CSE FEST 2K27</span></a>
     <button class="side-btn" id="side-toggle" aria-label="Collapse sidebar" title="Collapse sidebar ( [ )"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
     <label class="search" title="Search ( / )"><span class="si"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input id="q" type="search" placeholder="Search…" autocomplete="off" aria-label="Search challenges"><button type="button" class="q-clear" id="q-clear" aria-label="Clear search" title="Clear search" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><kbd>/</kbd></label>
     <nav class="nav" id="nav"></nav>
@@ -386,8 +400,8 @@ function renderMain() {
     return `<div class="sec" ${tint(cat)}><h3>${chipIco(cat)}${esc(cat)}</h3>${bar(cs.pct, cat + ' progress')}<span>${cs.n}/${cs.of}</span></div><div class="grid">${l.map(card).join('')}</div>`;
   }).join('');
   $('#main').innerHTML = `<div class="top"><button class="tb sq menu" id="menu" aria-label="Open menu">${ico('menu')}</button>
-      <div style="flex:1"><h1>${all ? esc(g.title || 'CTF archive') : esc(S.cat)}</h1>
-      <p>${all ? `${CH.length} challenges${g.start ? ' · ' + esc(fmtDay(g.start)) : ''} · archived for practice` : `${list.length} challenges`} · ${st.n} solved, ${num(st.pts)} pts</p>
+      <div style="flex:1"><h1>${esc(g.title || 'Capture The Flag')}</h1>
+      <p>${all ? `${CH.length} challenges${g.start ? ' · ' + esc(fmtDay(g.start)) : ''} · archived for practice` : `${esc(S.cat)} · ${list.length} challenges`} · ${st.n} solved, ${num(st.pts)} pts</p>
       ${bar(st.pct, 'Progress')}</div></div>
     <div class="fbar">
       <div class="ctl"><div class="seg" role="group" aria-label="Show">${[['all', 'All'], ['todo', 'To do'], ['done', 'Solved']].map(([v, l]) => `<button data-show="${v}" aria-pressed="${prefs.show === v}">${l}</button>`).join('')}</div>
@@ -398,8 +412,12 @@ function renderMain() {
 }
 
 /* ---------- drawer ---------- */
-async function sha256(s) {
-  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+/* the answer key holds only salted PBKDF2 hashes (scripts/build-site.js); flags never ship */
+const KDF = D.kdf || { iter: 150000, salt: 'ruet-ctf-2k27:' };
+async function flagHash(id, s) {
+  const te = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', te.encode(s), 'PBKDF2', false, ['deriveBits']);
+  const b = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te.encode(KDF.salt + id), iterations: KDF.iter }, key, 256);
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
 
@@ -465,12 +483,15 @@ function closeDrawer() {
 
 /* ---------- routing ---------- */
 let listHash = '#/';
+const SITE = 'Capture The Flag · RUET CSE FEST 2K27';
 function route() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
   const m = h.match(/^c\/(\d+)(?:\/(writeup))?$/);
+  const c = m && byId.get(Number(m[1]));
+  if (!m) S.cat = h.startsWith('cat/') && cats.includes(h.slice(4)) ? h.slice(4) : 'All';
+  document.title = (c ? c.title + ' · ' : S.cat !== 'All' ? S.cat + ' · ' : '') + SITE;
   if (m) { if (!$('.grid')) renderAll(); openDrawer(Number(m[1]), m[2] || null); return; }
   if (S.open) closeDrawer();
-  S.cat = h.startsWith('cat/') && cats.includes(h.slice(4)) ? h.slice(4) : 'All';
   listHash = location.hash || '#/';
   renderAll(); document.body.classList.remove('nav-open'); window.scrollTo(0, 0);
 }
@@ -508,7 +529,8 @@ document.addEventListener('submit', async e => {
   if (!/^[^\s{}]+\{.+\}$/.test(v)) return say('Flags look like RUETCTF{...}.', 'bad');
   if (c.flagHash) {
     if (!window.crypto?.subtle) return say('Checking needs the https site. Open the GitHub Pages link.', 'bad');
-    if (await sha256(v) !== c.flagHash) return say('Not quite. Try again.', 'bad');
+    say('Checking…');
+    if (await flagHash(c.id, v) !== c.flagHash) return say('Not quite. Try again.', 'bad');
     verdict.set(c.id, true);
   }
   flags[c.id] = v; store.set('ctf-flags', flags);
@@ -529,7 +551,7 @@ window.addEventListener('storage', e => { if (e.key === 'ctf-solved' || e.key ==
 window.addEventListener('hashchange', route);
 (async () => {
   if (!window.crypto?.subtle) return;
-  for (const [id, f] of Object.entries(flags)) { const c = byId.get(Number(id)); if (c?.flagHash) verdict.set(c.id, await sha256(f) === c.flagHash); }
+  for (const [id, f] of Object.entries(flags)) { const c = byId.get(Number(id)); if (c?.flagHash) verdict.set(c.id, await flagHash(c.id, f) === c.flagHash); }
   if (verdict.size) refresh();
 })();
 route();

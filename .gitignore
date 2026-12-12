@@ -11,3 +11,6 @@ challenges/Forensics/122-IRONVEIL/files/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# PRIVATE answer key (scripts/build-site.js): only its salted hashes are committed
+/flags.txt

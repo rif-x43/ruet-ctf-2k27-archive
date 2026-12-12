@@ -35,7 +35,7 @@
 
 | ID | Challenge | Author | Points | Solves | File | Writeup |
 |---:|---|---|---:|---:|:-:|:-:|
-| 67 | [Malware-1](challenges/Reverse/67-Malware-1/README.md) | LOKI | 50 | 125 | 🚫 |  |
+| 67 | [Malware-1](challenges/Reverse/67-Malware-1/README.md) | LOKI | 50 | 125 | 🚫 | 🚩 |
 | 68 | [Malware-2](challenges/Reverse/68-Malware-2/README.md) | LOKI | 50 | 94 |  |  |
 | 69 | [Malware-3](challenges/Reverse/69-Malware-3/README.md) | LOKI | 50 | 83 |  |  |
 | 123 | [BASALT](challenges/Reverse/123-BASALT/README.md) | NICK_FURY | 100 | 102 | 📎 |  |
@@ -92,12 +92,12 @@
 
 | ID | Challenge | Author | Points | Solves | File | Writeup |
 |---:|---|---|---:|---:|:-:|:-:|
-| 21 | [GeoGuessr I](challenges/OSINT/21-GeoGuessr_I/README.md) 🐳 | STAR_LORD | 129 | 40 |  |  |
+| 21 | [GeoGuessr I](challenges/OSINT/21-GeoGuessr_I/README.md) 🐳 | STAR_LORD | 129 | 40 |  | 🚩 |
 | 65 | [Road2Shell](challenges/OSINT/65-Road2Shell/README.md) | LOKI | 154 | 31 | 📎 |  |
 | 88 | [Melody Lover](challenges/OSINT/88-Melody_Lover/README.md) | CAPTAIN_AMERICA | 161 | 29 |  |  |
 | 82 | [Twin Meridian](challenges/OSINT/82-Twin_Meridian/README.md) | HULK | 257 | 15 | 📎 |  |
 | 22 | [GeoGuessr II](challenges/OSINT/22-GeoGuessr_II/README.md) 🐳 | ANT_MAN | 292 | 12 |  |  |
-| 63 | [Ruins](challenges/OSINT/63-Ruins/README.md) | LOKI | 319 | 10 | 📎 |  |
+| 63 | [Ruins](challenges/OSINT/63-Ruins/README.md) | LOKI | 319 | 10 | 📎 | 🚩 |
 | 23 | [GeoGuessr III](challenges/OSINT/23-GeoGuessr_III/README.md) 🐳 | ANT_MAN | 386 | 6 |  |  |
 
 ## Misc

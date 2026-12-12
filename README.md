@@ -19,15 +19,17 @@ Each challenge names its author in its README.
 ## Layout
 
 ```
-challenges/<Category>/<id>-<Title>/   README.md · challenge.json · files/ · writeup.md · flag.txt
+challenges/<Category>/<id>-<Title>/   README.md · challenge.json · files/ · writeup.md
 site/        the practice site's source
 scripts/     organize.js (export → archive) · build-site.js (archive → site + indexes)
-data/        archive.json, the data everything is built from
+data/        archive.json, the data everything is built from · flags.json, hashed answer key
 ```
 
 ## Writeups and flags
 
-Add `writeup.md` and/or `flag.txt` to a challenge folder, then:
+Add a `writeup.md` to a challenge folder for a writeup.
+
+Flags go in `flags.txt` at the repo root, one line per challenge (`id | title | flag`). It is gitignored and stays on your machine. The first `npm run build` creates it with every challenge listed. The build commits only salted PBKDF2 hashes (`data/flags.json`), so the site can check a submitted flag without containing it. Then:
 
 ```
 npm run build      # refresh index.html and INDEX.md
