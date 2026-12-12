@@ -91,6 +91,16 @@ main{padding:28px clamp(16px,3vw,44px) 72px;max-width:1340px;width:100%}
 .top p{margin:6px 0 0;color:var(--mute);font-size:14px}
 .top .bar-t{margin-top:14px;max-width:420px}
 .menu{display:none}
+.top-r{flex:none;display:flex;align-items:flex-start;gap:10px;margin-left:auto}
+.score{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:1px}
+.score .sl{font-size:12px;color:var(--faint)}
+.score>b{font:750 30px/1.05 var(--disp);font-optical-sizing:none;font-variation-settings:"opsz" 14;letter-spacing:-.02em}
+.score>b small{font:500 13px Geist,system-ui,sans-serif;color:var(--mute);letter-spacing:0}
+.score .rk{margin-top:6px;font-size:13px;color:var(--mute);cursor:help}
+.score .rk b{color:var(--acc-ink);font-weight:600}
+.score .rk i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--faint)}
+.score .rr{display:block;font-size:11px;color:var(--faint)}
+@media (max-width:620px){.top{flex-wrap:wrap}.top-r{width:100%;justify-content:space-between;flex-direction:row-reverse;margin-top:4px}.score{align-items:flex-start;text-align:left}}
 
 /* filters */
 .fbar{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:6px}
@@ -135,6 +145,15 @@ select{height:38px;border-radius:11px;border:1px solid var(--line);background:va
 .ch.done{background:linear-gradient(160deg,var(--acc-soft),var(--card) 60%);border-color:var(--acc-line)}
 .ch.done .check{background:var(--acc);border-color:var(--acc);color:#fff}
 .empty{color:var(--mute);padding:60px 0;text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:flex;flex-direction:column;gap:2px}
+.tile b{font:700 30px/1.1 var(--disp);font-optical-sizing:none;font-variation-settings:"opsz" 14;letter-spacing:-.02em}
+.tile span{font-size:13px;color:var(--mute)}
+.dau{display:flex;flex-direction:column;gap:7px;max-width:760px}
+.dau-r{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;align-items:center;gap:14px;font-size:13px;color:var(--mute)}
+.dau-r .bar-t{height:8px}
+.dau-r b{font:500 13px var(--mono);color:var(--ink);text-align:right}
+.dau-note{color:var(--faint);font-size:12px;margin-top:18px}
 
 /* drawer */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .18s;z-index:20}
@@ -333,7 +352,7 @@ const toggleSide = () => {
 };
 applySide();
 document.getElementById('side').addEventListener('mouseleave', e => delete e.currentTarget.dataset.nopeek);
-const S = { cat: 'All', q: '', tab: 'challenge', open: null };
+const S = { cat: 'All', view: 'list', q: '', tab: 'challenge', open: null };
 let flags = store.get('ctf-flags', {});              // { id: flag you submitted }
 const verdict = new Map();                            // id -> true/false once checked against the answer key
 const isDone = id => !!solved[id];
@@ -357,7 +376,7 @@ function renderSide() {
       ${repoUrl ? `<a class="tb grow" href="${esc(repoUrl)}" target="_blank" rel="noopener" title="Source on GitHub">${ico('github')}<span class="t">GitHub</span></a>` : ''}
       <button class="tb sq" id="reset" aria-label="Reset progress" title="Reset progress">${ico('reset')}</button>
     </div>
-    <p class="credit">Challenges by the RUET CSE Fest 2K27 CTF authors. Organised by the Dept. of CSE, RUET with RUET Cyber Security Club.${repoUrl ? ` <a href="${esc(repoUrl)}#credits" target="_blank" rel="noopener">Credits</a>` : ''}</p>`;
+    <p class="credit">Challenges by the RUET CSE Fest 2K27 CTF authors. Organised by the Dept. of CSE, RUET with RUET Cyber Security Club.${repoUrl ? ` <a href="${esc(repoUrl)}#credits" target="_blank" rel="noopener">Credits</a> ·` : ''} <a href="#/stats">Visitors</a></p>`;
 }
 
 /* ---------- challenge list ---------- */
@@ -381,6 +400,28 @@ function card(c) {
   </article>`;
 }
 
+/* ---------- your score, and where it would have placed in the event ----------
+   D.board: the final team totals (anonymous, sorted) and the margin by which a real
+   team score strayed from the sum of its challenges' final values (scripts/organize.js). */
+const B = D.board;
+function probableRank(pts) {
+  if (!B?.scores?.length) return null;
+  const above = s => B.scores.filter(x => x > s).length;
+  const atOrAbove = s => B.scores.filter(x => x >= s).length;
+  const lo = Math.round(pts * (1 + Math.min(0, B.margin[0]))), hi = Math.round(pts * (1 + Math.max(0, B.margin[1])));
+  const rank = above(pts) + 1, best = above(hi) + 1, worst = Math.max(best, Math.min(B.teams, atOrAbove(lo)));
+  return { rank, best, worst, err: Math.max(rank - best, worst - rank), of: B.teams };
+}
+function topRight() {
+  const st = stats(CH), r = probableRank(st.pts), dark = document.documentElement.dataset.theme === 'dark';
+  const tip = r ? `If these solves had been made during the event, at the challenges' final values. Range #${r.best}–#${r.worst} of ${r.of} teams.` : '';
+  return `<div class="top-r">
+      <div class="score"><span class="sl">Total score</span><b>${num(st.pts)}<small> pts</small></b>
+        ${r && st.pts ? `<span class="rk" title="${esc(tip)}">Probable event ranking <b>#${r.rank}</b>${r.err ? ` <i>± ${r.err}</i>` : ''}<span class="rr">#${r.best}${r.worst !== r.best ? '–#' + r.worst : ''} of ${r.of} teams</span></span>` : r ? `<span class="rk">Solve a challenge to see your probable event ranking</span>` : ''}</div>
+      <button class="tb sq" data-theme-toggle aria-label="Switch to ${dark ? 'light' : 'dark'} theme" title="Switch to ${dark ? 'light' : 'dark'} theme">${ico(dark ? 'sun' : 'moon')}</button>
+    </div>`;
+}
+
 function filtered(cat) {
   const q = S.q.trim().toLowerCase();
   const list = CH.filter(c => (cat === 'All' || c.category === cat)
@@ -402,7 +443,7 @@ function renderMain() {
   $('#main').innerHTML = `<div class="top"><button class="tb sq menu" id="menu" aria-label="Open menu">${ico('menu')}</button>
       <div style="flex:1"><h1>${esc(g.title || 'Capture The Flag')}</h1>
       <p>${all ? `${CH.length} challenges${g.start ? ' · ' + esc(fmtDay(g.start)) : ''} · archived for practice` : `${esc(S.cat)} · ${list.length} challenges`} · ${st.n} solved, ${num(st.pts)} pts</p>
-      ${bar(st.pct, 'Progress')}</div></div>
+      ${bar(st.pct, 'Progress')}</div>${topRight()}</div>
     <div class="fbar">
       <div class="ctl"><div class="seg" role="group" aria-label="Show">${[['all', 'All'], ['todo', 'To do'], ['done', 'Solved']].map(([v, l]) => `<button data-show="${v}" aria-pressed="${prefs.show === v}">${l}</button>`).join('')}</div>
       <select id="sort" aria-label="Sort"><option value="score">Points, low to high</option><option value="easy">Most solved first</option><option value="hard">Least solved first</option><option value="title">A to Z</option></select></div>
@@ -488,14 +529,54 @@ function route() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
   const m = h.match(/^c\/(\d+)(?:\/(writeup))?$/);
   const c = m && byId.get(Number(m[1]));
-  if (!m) S.cat = h.startsWith('cat/') && cats.includes(h.slice(4)) ? h.slice(4) : 'All';
-  document.title = (c ? c.title + ' · ' : S.cat !== 'All' ? S.cat + ' · ' : '') + SITE;
-  if (m) { if (!$('.grid')) renderAll(); openDrawer(Number(m[1]), m[2] || null); return; }
+  if (!m) { S.view = h === 'stats' ? 'stats' : 'list'; S.cat = h.startsWith('cat/') && cats.includes(h.slice(4)) ? h.slice(4) : S.view === 'stats' ? null : 'All'; }
+  document.title = (c ? c.title + ' · ' : S.view === 'stats' ? 'Visitors · ' : S.cat !== 'All' ? S.cat + ' · ' : '') + SITE;
+  if (m) { if (S.view === 'stats') { S.view = 'list'; S.cat = 'All'; } if (!$('.grid')) renderAll(); openDrawer(Number(m[1]), m[2] || null); return; }
+  if (S.view === 'stats') dau = null;
   if (S.open) closeDrawer();
   listHash = location.hash || '#/';
   renderAll(); document.body.classList.remove('nav-open'); window.scrollTo(0, 0);
 }
-const renderAll = () => { renderSide(); renderMain(); };
+const renderAll = () => { renderSide(); S.view === 'stats' ? renderStats() : renderMain(); };
+
+/* ---------- daily active users: public counters at countapi.mileshilliard.com ----------
+   Each browser adds itself once per day (Bangladesh date) to "dau-<date>", and once ever
+   to "users". Only a hit is sent: no identifiers, nothing about what you solved. */
+const COUNT = 'https://countapi.mileshilliard.com/api/v1/', CKEY = 'ruetctf2k27-archive-';
+const dhakaDay = (ms = Date.now()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(ms);
+const counter = async (op, k) => { try { const r = await fetch(COUNT + op + '/' + CKEY + k); return r.ok ? Number((await r.json()).value) || 0 : r.status === 404 ? 0 : null; } catch (e) { return null; } };
+(async () => {
+  if (location.protocol !== 'https:') return;                 // not from local copies
+  const day = dhakaDay(), seen = store.get('ctf-seen', {});
+  if (seen.day !== day && await counter('hit', 'dau-' + day) !== null) seen.day = day;
+  if (!seen.user && await counter('hit', 'users') !== null) seen.user = 1;
+  store.set('ctf-seen', seen);
+})();
+let dau = null;                                               // { users, days: [[date, n|null]] }, newest first
+function renderStats() {
+  const head = sub => `<div class="top"><button class="tb sq menu" id="menu" aria-label="Open menu">${ico('menu')}</button>
+      <div style="flex:1"><h1>${esc(D.game?.title || 'Capture The Flag')}</h1><p>${sub}</p></div>${topRight()}</div>`;
+  if (!dau) {
+    $('#main').innerHTML = head('Visitors · loading…');
+    const days = [...Array(30)].map((_, i) => dhakaDay(Date.now() - i * 864e5));
+    dau = 'loading';
+    Promise.all([counter('get', 'users'), ...days.map(d => counter('get', 'dau-' + d))]).then(([users, ...v]) => {
+      dau = { users, days: days.map((d, i) => [d, v[i]]) };
+      if (S.view === 'stats') renderStats();
+    });
+    return;
+  }
+  if (dau === 'loading') return;
+  const known = dau.days.filter(d => d[1] != null), max = Math.max(1, ...known.map(d => d[1]));
+  const sum = n => known.slice(0, n).reduce((a, d) => a + d[1], 0) / Math.max(1, Math.min(n, known.length));
+  const label = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  const tile = (v, l) => `<div class="tile"><b>${v == null ? '–' : num(v)}</b><span>${l}</span></div>`;
+  $('#main').innerHTML = head(`Visitors · daily active users, Bangladesh time${known.length ? '' : ' · counter unreachable right now'}`) +
+    `<div class="tiles">${tile(dau.days[0][1], 'Active today')}${tile(known.length ? Math.round(sum(7)) : null, 'Daily average, 7 days')}${tile(known.length ? Math.max(...known.map(d => d[1])) : null, 'Busiest day, 30 days')}${tile(dau.users, 'Browsers, all time')}</div>
+    <div class="sec"><h3>Last 30 days</h3></div>
+    <div class="dau">${dau.days.map(([d, n]) => `<div class="dau-r"><span>${esc(label(d))}</span><div class="bar-t"><i style="width:${n ? Math.max(2, 100 * n / max) : 0}%"></i></div><b>${n == null ? '–' : num(n)}</b></div>`).join('')}</div>
+    <p class="dau-note">One count per browser per day. These counters are public, so treat the numbers as a rough guide.</p>`;
+}
 const refresh = () => { const y = scrollY; renderAll(); if (S.open) renderDrawer(); scrollTo(0, y); };
 const back = () => { location.hash = listHash; };
 
@@ -508,7 +589,7 @@ document.addEventListener('click', e => {
   const tab = t.closest('[data-tab]'); if (tab && !tab.disabled) { location.hash = '#/c/' + S.open + (tab.dataset.tab === 'writeup' ? '/writeup' : ''); return; }
   const sh = t.closest('[data-show]'); if (sh) { prefs.show = sh.dataset.show; store.set('ctf-ui', prefs); refresh(); return; }
   if (t.closest('.spoil')) { t.closest('.spoil').classList.add('shown'); return; }
-  if (t.closest('#theme')) { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('ctf-theme', n); } catch (x) {} renderSide(); return; }
+  if (t.closest('#theme,[data-theme-toggle]')) { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('ctf-theme', n); } catch (x) {} refresh(); return; }
   if (t.closest('#reset')) {
     const b = t.closest('#reset');
     if (resetArmed) { clearTimeout(resetArmed); resetArmed = null; solved = {}; flags = {}; verdict.clear(); store.set('ctf-solved', solved); store.set('ctf-flags', flags); refresh(); return; }

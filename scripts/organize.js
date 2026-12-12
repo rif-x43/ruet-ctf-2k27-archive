@@ -17,9 +17,10 @@
  * Safe to re-run: it skips attachments already in place with the right size and
  * keeps everything under "## My solution / flag" in each README.
  *
- * PRIVACY: nothing about teams or players is written (no scores, ranks, solve
- * times, bloods, names or tokens). Only per-challenge public info and the
- * organizers' announcements.
+ * PRIVACY: nothing that identifies teams or players is written (no names, ids,
+ * ranks, solve times, bloods or tokens). Only per-challenge public info, the
+ * organizers' announcements, and the final team totals as a bare sorted list of
+ * numbers (for the site's probable-rank estimate).
  *
  * SAFETY: attachments are only copied/moved byte-for-byte. Nothing is ever
  * extracted, opened or executed (67-Malware-1 Stage1.zip is live malware).
@@ -194,13 +195,31 @@ for (const ch of challenges) {
   rows.push({ ch, category, dirRel, status, localFile, excludedWhy });
 }
 
-// ---------- data/archive.json (public: challenges + announcements only) ----------
+// ---------- anonymous final scoreboard, for the site's "probable event rank" ----------
+// Only the sorted team totals leave the export: no names, ids, solves or times.
+// margin: how far a team's real score strayed from the sum of its solved challenges'
+// final values (2.5th and 97.5th percentile, as a fraction), the estimate's error.
+function anonymousBoard() {
+  const items = (data.scoreboard && data.scoreboard.items) || [];
+  if (!items.length) return null;
+  const value = new Map(challenges.map(c => [c.id, c.score]));
+  const rel = items.filter(t => t.score > 0).map(t => {
+    const sum = (t.solvedChallenges || []).reduce((a, c) => a + (value.get(c.id) || 0), 0);
+    return sum ? (t.score - sum) / sum : 0;
+  }).sort((a, b) => a - b);
+  const q = p => rel.length ? rel[Math.round(p * (rel.length - 1))] : 0;
+  const r4 = x => Math.round(x * 1e4) / 1e4;
+  return { teams: items.length, scores: items.map(t => t.score).sort((a, b) => b - a), margin: [r4(q(.025)), r4(q(.975))] };
+}
+
+// ---------- data/archive.json (public: challenges, announcements, anonymous totals) ----------
 {
   const g = data.game || {};
   const archive = {
     site: SITE,
     game: { title: g.title, start: g.start, end: g.end },
     announcements,
+    board: anonymousBoard(),
     challenges: rows.map(r => ({
       id: r.ch.id, title: r.ch.title, category: r.category, score: r.ch.score, type: r.ch.type,
       solves: r.ch._solved, content: r.ch.content, hints: r.ch.hints || [],

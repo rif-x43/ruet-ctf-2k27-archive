@@ -39,4 +39,4 @@ npm run release    # publish: the site deploys from the release branch only
 
 ## Not included
 
-The live malware sample (Malware-1), the 333 MB IRONVEIL capture, the challenges' live servers, and any team or player data.
+The live malware sample (Malware-1), the 333 MB IRONVEIL capture, the challenges' live servers, and any team or player data. The one exception is the final team totals, kept as a bare list of numbers (no names), which the site uses to estimate where your score would have ranked.
